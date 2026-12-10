@@ -173,3 +173,32 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **قدم بعدی**
 - پروژه از مخزن به‌روزرسانی و صحنه اصلی اجرا شود؛ سپس خطاهای احتمالی یا ایرادهای ظاهری گزارش شوند تا پیش از توسعه بیشتر اصلاح شوند.
+
+
+---
+
+## 2026-12-10 — Autonomy script parser compatibility adjustment | ۱۰ دسامبر ۲۰۲۶ — اصلاح ترتیب تعریف enum در اسکریپت رفتار مستقل
+
+### English
+**Change made**
+- Reordered the Intent enum so it is declared before the intent_selected signal that references it in Godot_Project/Scripts/Autonomy/autonomous_brain.gd.
+- No behavior-selection weights or intent logic were intentionally changed.
+
+**Verification status**
+- The updated source was committed to GitHub.
+- The screenshot from the Android editor showed a parser error and an unsaved local script marker (*). The updated repository file has not yet been re-imported or run in the device editor, so this adjustment is not yet confirmed as a fix.
+
+**Next step**
+- Refresh the local project from the latest repository version and run it again. If the parser error remains, capture the updated error panel and inspect the exact local file contents.
+
+### فارسی
+**تغییر انجام‌شده**
+- تعریف enum با نام Intent در فایل Godot_Project/Scripts/Autonomy/autonomous_brain.gd به قبل از سیگنال intent_selected منتقل شد تا نوع مورد استفاده پیش از ارجاع تعریف شده باشد.
+- وزن‌های انتخاب رفتار و منطق انتخاب قصدها عمداً تغییر نکردند.
+
+**وضعیت تأیید**
+- نسخه اصلاح‌شده در GitHub ثبت شد.
+- تصویر ویرایشگر اندروید خطای Parser و علامت تغییرات ذخیره‌نشده (*) را نشان می‌داد. فایل جدید مخزن هنوز دوباره وارد یا در ویرایشگر گوشی اجرا نشده است؛ بنابراین این اصلاح هنوز به‌عنوان راه‌حل قطعی تأیید نشده است.
+
+**قدم بعدی**
+- پروژه محلی با آخرین نسخه مخزن به‌روزرسانی و دوباره اجرا شود. اگر خطا باقی ماند، از پنل خطای جدید عکس گرفته شود و محتوای دقیق فایل محلی بررسی شود.
