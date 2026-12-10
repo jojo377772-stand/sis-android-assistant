@@ -74,7 +74,7 @@ This file records project decisions, implementation work, tests, and known limit
 
 ### فارسی
 **کارهایی که کاربر در Godot انجام آن‌ها را گزارش کرد**
-- پروژه Godot مربوط به SIS در ویرایشگر اندرویدی وارد و باز شد.
+- پروژه Godot مربوط به SIS در ویرایشگر اندرویدی وارد و در Godot باز شد.
 - یک گره CharacterBody3D با نام SISCharacter ساخته شد.
 - یک گره فرزند MeshInstance3D با نام BodyMesh اضافه شد.
 - برای BodyMesh یک BoxMesh تعیین و ابعاد اولیه آن روی X=0.7، Y=0.9 و Z=0.4 تنظیم شد.
@@ -85,6 +85,36 @@ This file records project decisions, implementation work, tests, and known limit
 
 **قدم بعدی**
 - افزودن مش مستقل سر به‌عنوان فرزند SISCharacter و سپس ادامه ساخت اندام‌های جدا و مفصل‌دار.
+
+---
+
+## 2026-12-10 — Head blockout | ۱۰ دسامبر ۲۰۲۶ — بلوک‌بندی اولیه سر
+
+### English
+**User-reported work completed**
+- Added a MeshInstance3D child named HeadMesh under SISCharacter.
+- Assigned a BoxMesh and set its dimensions to X=0.55, Y=0.55, Z=0.45.
+- Set the head's local Y position to 0.75, with X and Z at 0.
+
+**Verification status**
+- The user confirmed completing these editor steps. The scene has not yet been independently inspected or run-tested.
+- The head is currently a simple box placeholder; facial details and final styling are not implemented.
+
+**Next step**
+- Add simple mechanical face components as separate mesh nodes, beginning with two eyes.
+
+### فارسی
+**کارهایی که کاربر انجام آن‌ها را گزارش کرد**
+- یک گره فرزند MeshInstance3D با نام HeadMesh زیر SISCharacter اضافه شد.
+- برای آن BoxMesh تعیین و ابعاد X=0.55، Y=0.55 و Z=0.45 تنظیم شد.
+- موقعیت محلی سر روی Y=0.75 و مقادیر X و Z روی صفر قرار گرفت.
+
+**وضعیت تأیید**
+- کاربر انجام این مراحل را تأیید کرده است؛ صحنه هنوز به‌طور مستقل بررسی یا اجرا نشده است.
+- سر فعلاً یک مکعب ساده و موقت است؛ جزئیات چهره و ظاهر نهایی هنوز ساخته نشده‌اند.
+
+**قدم بعدی**
+- افزودن اجزای مکانیکی ساده چهره به‌صورت گره‌های مش مستقل؛ شروع با دو چشم.
 
 ---
 
