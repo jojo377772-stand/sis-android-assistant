@@ -293,3 +293,46 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 **قدم بعدی**
 - صحنه روی گوشی اجرا شود و هر ایراد Parser، برخورد، قاب‌بندی دوربین یا انیمیشن اصلاح شود.
 - سپس لایه‌های تعامل، ذخیره‌سازی حافظه، صدا و هوش مصنوعی آنلاین توسعه یابند.
+
+
+---
+
+## 2026-12-10 — Local memory foundation | ۱۰ دسامبر ۲۰۲۶ — زیرساخت حافظه محلی
+
+### English
+**Implementation committed**
+- Added `Godot_Project/Scripts/Memory/sis_memory_store.gd`, a local JSON-backed memory service stored at `user://sis_memory.json`.
+- Added bounded recent-event storage (up to 40 entries) and a small preference dictionary (up to 50 keys).
+- Added read, write, reload, and clear-memory methods.
+- Added basic input validation and blocked sensitive-looking key names/categories (including credentials, health, financial, political, religious, and sexual categories).
+- Connected the memory service to `sis_controller.gd`; it is created when the controller enters the scene tree.
+- The service does not automatically record conversations or upload data. Other systems must deliberately call its write methods.
+
+**Verification and limitations**
+- Source files were committed to GitHub.
+- No Godot parser/runtime or Android device test was available during this implementation. GDScript syntax, JSON persistence across app restarts, and file-access behavior still require device verification.
+- This is a local storage foundation, not yet a complete conversational memory or learning system. There is no memory review UI, consent prompt, cloud sync, or AI retrieval integration yet.
+- Sensitive-data blocking is a conservative key/category filter, not a guarantee that arbitrary text can never contain sensitive information. Callers must only store appropriate, user-approved content.
+
+**Next**
+- Import and run the updated project in Godot, check parser/runtime output, and verify that a test preference survives an app restart and that clear-memory removes stored entries.
+- Add an explicit memory review/consent interface before connecting this store to automatic conversation summarization.
+
+### فارسی
+**پیاده‌سازی ثبت‌شده**
+- فایل `Godot_Project/Scripts/Memory/sis_memory_store.gd` اضافه شد؛ این سرویس حافظه را به‌صورت JSON و در مسیر محلی `user://sis_memory.json` ذخیره می‌کند.
+- ذخیره رویدادهای اخیر با سقف ۴۰ مورد و فرهنگ ترجیحات با سقف ۵۰ کلید اضافه شد.
+- توابع خواندن، نوشتن، بارگذاری مجدد و پاک‌کردن حافظه اضافه شدند.
+- اعتبارسنجی اولیه ورودی‌ها و مسدودسازی نام کلیدها و دسته‌بندی‌های حساس‌نما (از جمله اطلاعات ورود، سلامت، مالی، سیاسی، مذهبی و جنسی) اضافه شد.
+- سرویس حافظه به `sis_controller.gd` متصل شد و هنگام ورود کنترل‌کننده به درخت صحنه ساخته می‌شود.
+- سرویس به‌صورت خودکار مکالمه‌ها را ثبت یا اطلاعاتی را ارسال نمی‌کند؛ سیستم‌های دیگر باید آگاهانه توابع ذخیره‌سازی آن را فراخوانی کنند.
+
+**وضعیت آزمایش و محدودیت‌ها**
+- فایل‌های منبع در GitHub ثبت شدند.
+- هنگام این پیاده‌سازی، موتور Godot برای اجرای Parser/Runtime یا آزمایش روی گوشی در دسترس نبود. صحت نحو GDScript، ماندگاری JSON پس از راه‌اندازی مجدد برنامه و رفتار دسترسی به فایل هنوز باید روی دستگاه بررسی شوند.
+- این فقط زیرساخت ذخیره‌سازی محلی است، نه سامانه کامل حافظه مکالمه‌ای یا یادگیری. هنوز رابط مرور حافظه، درخواست رضایت، همگام‌سازی ابری یا اتصال بازیابی حافظه به هوش مصنوعی وجود ندارد.
+- فیلتر داده حساس فقط بر اساس نام کلید و دسته‌بندی عمل می‌کند و تضمین نمی‌کند که متن دلخواه هرگز حاوی اطلاعات حساس نباشد. فراخواننده‌ها باید فقط محتوای مناسب و مورد تأیید کاربر را ذخیره کنند.
+
+**قدم بعدی**
+- نسخه به‌روزشده در Godot وارد و اجرا شود؛ خروجی Parser/Runtime بررسی شود و ماندگاری یک ترجیح آزمایشی پس از بستن و بازکردن برنامه و پاک‌شدن داده‌ها با دستور پاک‌سازی بررسی شود.
+- پیش از اتصال حافظه به خلاصه‌سازی خودکار مکالمه‌ها، رابط روشن مرور حافظه و رضایت کاربر ساخته شود.
