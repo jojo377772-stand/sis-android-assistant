@@ -258,3 +258,38 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 **فارسی**
 - وزن‌های کنجکاوی و بازیگوشی در انتخاب‌گر رفتار به منبع SISPersonalityProfile متصل شدند. اگر در ویرایشگر پروفایلی تعیین نشده باشد، انتخاب‌گر هنگام اجرا پروفایل پایه را می‌سازد.
 - این تغییر در مخزن ثبت شده، اما هنوز در Godot آزمایش نشده است.
+
+
+---
+
+## 2026-12-10 — Physics-based autonomous wandering | ۱۰ دسامبر ۲۰۲۶ — حرکت مستقل مبتنی بر فیزیک
+
+### English
+**Implementation committed**
+- Added a physics-step movement loop to `sis_character.gd`.
+- When the autonomy intent is WANDER, the character now chooses changing horizontal directions, turns toward its travel direction, and moves at a restrained speed.
+- Added soft bounds around the small stage so autonomous wandering turns back rather than walking indefinitely away.
+- Added a capsule collision shape to the character and a static box collision shape under the visual floor so CharacterBody3D has a physical stage to walk on.
+
+**Verification status**
+- Changes are committed to GitHub.
+- Godot parser/runtime execution and device testing have not been run in this environment. Collision alignment, movement feel, and performance remain to be verified in the Android editor.
+
+**Next**
+- Run the scene on device and correct any parser, collision, camera framing, or animation issues found.
+- Then continue with interaction, memory persistence, voice, and online AI layers.
+
+### فارسی
+**پیاده‌سازی ثبت‌شده**
+- حلقه حرکت در گام فیزیک به فایل `sis_character.gd` اضافه شد.
+- وقتی قصد رفتاری WANDER فعال باشد، شخصیت جهت افقی خود را به‌صورت متغیر انتخاب می‌کند، به سمت مسیر حرکت می‌چرخد و با سرعت کنترل‌شده جابه‌جا می‌شود.
+- برای صحنه کوچک، محدوده حرکتی نرم اضافه شد تا شخصیت به‌جای دورشدن نامحدود، مسیرش را برگرداند.
+- برای شخصیت یک کپسول برخورد و زیر کف نمایشی یک برخورد جعبه‌ای ثابت اضافه شد تا CharacterBody3D سطح فیزیکی مناسبی برای حرکت داشته باشد.
+
+**وضعیت آزمایش**
+- تغییرات در GitHub ثبت شده‌اند.
+- اجرای Parser و Runtime در Godot و آزمایش روی گوشی در این محیط انجام نشده است. هم‌ترازی برخوردها، حس حرکت و کارایی باید در ویرایشگر اندروید بررسی شوند.
+
+**قدم بعدی**
+- صحنه روی گوشی اجرا شود و هر ایراد Parser، برخورد، قاب‌بندی دوربین یا انیمیشن اصلاح شود.
+- سپس لایه‌های تعامل، ذخیره‌سازی حافظه، صدا و هوش مصنوعی آنلاین توسعه یابند.
