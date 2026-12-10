@@ -7,6 +7,8 @@ extends CharacterBody3D
 @export var idle_bob: float = 0.025
 
 var _time := 0.0
+var _wander_direction := Vector3.FORWARD
+var _wander_change_timer := 0.0
 var _intent: StringName = &"IDLE"
 var _torso: Node3D
 var _head: Node3D
@@ -32,6 +34,34 @@ func _ready() -> void:
 
 func set_intent(next_intent: StringName) -> void:
 	_intent = next_intent
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= 18.0 * delta
+	else:
+		velocity.y = 0.0
+	if _intent == &"WANDER":
+		_wander_change_timer -= delta
+		if _wander_change_timer <= 0.0:
+			_wander_change_timer = randf_range(2.0, 4.0)
+			_wander_direction = _wander_direction.rotated(Vector3.UP, randf_range(-1.1, 1.1)).normalized()
+		if global_position.x > 2.1:
+			_wander_direction.x = -absf(_wander_direction.x)
+		elif global_position.x < -2.1:
+			_wander_direction.x = absf(_wander_direction.x)
+		if global_position.z > 2.1:
+			_wander_direction.z = -absf(_wander_direction.z)
+		elif global_position.z < -2.1:
+			_wander_direction.z = absf(_wander_direction.z)
+		_wander_direction = _wander_direction.normalized()
+		velocity.x = _wander_direction.x * 0.72
+		velocity.z = _wander_direction.z * 0.72
+		var target_yaw := atan2(-velocity.x, -velocity.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, delta * 3.0)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, 2.8 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, 2.8 * delta)
+	move_and_slide()
 
 func _process(delta: float) -> void:
 	_time += delta * animation_speed
