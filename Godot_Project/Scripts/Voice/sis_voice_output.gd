@@ -1,6 +1,5 @@
 extends Node
-## English-only native TTS with a restrained human/robot voice profile.
-## No Persian or other-language fallback is permitted.
+## English-only native TTS. Persian/Arabic-script input is rejected.
 
 signal speech_started
 signal speech_finished
@@ -11,6 +10,13 @@ signal speech_unavailable(reason: String)
 @export_range(0, 100, 1) var voice_volume: int = 82
 
 const REQUIRED_LANGUAGE := "en"
+const ARABIC_SCRIPT_RANGES := [
+	Vector2i(0x0600, 0x06FF),
+	Vector2i(0x0750, 0x077F),
+	Vector2i(0x08A0, 0x08FF),
+	Vector2i(0xFB50, 0xFDFF),
+	Vector2i(0xFE70, 0xFEFF)
+]
 
 var _voice_id := ""
 var _was_speaking := false
@@ -34,6 +40,9 @@ func speak_text(text: String, interrupt: bool = true) -> bool:
 	var clean_text := text.strip_edges()
 	if clean_text.is_empty():
 		return false
+	if _contains_non_english_script(clean_text):
+		speech_unavailable.emit("English-only voice: Arabic-script text is not allowed.")
+		return false
 	if not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		speech_unavailable.emit("Text-to-speech is not supported on this device.")
 		return false
@@ -42,16 +51,7 @@ func speak_text(text: String, interrupt: bool = true) -> bool:
 	if _voice_id.is_empty():
 		speech_unavailable.emit("No English system voice is installed or available.")
 		return false
-
-	DisplayServer.tts_speak(
-		clean_text,
-		_voice_id,
-		voice_volume,
-		voice_pitch,
-		voice_rate,
-		_next_utterance_id,
-		interrupt
-	)
+	DisplayServer.tts_speak(clean_text, _voice_id, voice_volume, voice_pitch, voice_rate, _next_utterance_id, interrupt)
 	_next_utterance_id += 1
 	return true
 
@@ -73,6 +73,14 @@ func get_voice_status() -> Dictionary:
 		"pitch": voice_pitch,
 		"rate": voice_rate
 	}
+
+func _contains_non_english_script(value: String) -> bool:
+	for index in range(value.length()):
+		var codepoint := value.unicode_at(index)
+		for script_range in ARABIC_SCRIPT_RANGES:
+			if codepoint >= script_range.x and codepoint <= script_range.y:
+				return true
+	return false
 
 func _resolve_voice() -> void:
 	_voice_id = ""
