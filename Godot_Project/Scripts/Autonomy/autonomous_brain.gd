@@ -43,14 +43,15 @@ func _choose_next_intent() -> void:
 
 	var curiosity_weight := personality.curiosity
 	var playful_weight := personality.playfulness
-	var total := 0.8 + curiosity_weight + playful_weight
+	var wander_weight := 0.35
+	var total := 0.8 + curiosity_weight + playful_weight + wander_weight
 	var roll := _rng.randf() * total
 
 	if roll < 0.8:
 		intent_selected.emit(Intent.IDLE)
 	elif roll < 0.8 + curiosity_weight:
 		intent_selected.emit(Intent.LOOK_AROUND)
-	elif roll < total:
+	elif roll < 0.8 + curiosity_weight + playful_weight:
 		intent_selected.emit(Intent.PLAYFUL_GESTURE)
 	else:
 		intent_selected.emit(Intent.WANDER)
