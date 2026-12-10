@@ -437,3 +437,30 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 **فارسی**
 - قابلیت Text to Speech در تنظیمات خود پروژه Godot و در فایل `project.godot` فعال شد. رابط TTS بومی Godot به‌صورت پیش‌فرض در سطح پروژه غیرفعال است؛ بنابراین برای شناسایی صداها و پخش گفتار باید این گزینه فعال باشد.
 - این تغییر پیکربندی بر اساس مستندات رسمی Godot انجام شده، اما هنوز با اجرای پروژه اعتبارسنجی نشده است.
+
+
+---
+
+## 2026-12-10 — English-only SIS voice policy | ۱۰ دسامبر ۲۰۲۶ — سیاست صدای کاملاً انگلیسی SIS
+
+### English
+**Change committed**
+- Changed the required TTS language to English (`en`).
+- Removed every fallback to Persian or any other installed language. SIS now searches only for an English system voice.
+- Restricted the language setter so it cannot switch the voice to Persian or another language.
+- If no English voice is installed or available, speech remains unavailable and the app reports that condition; it will not silently use a Persian voice.
+
+**Verification**
+- Source and project log changes are committed.
+- Runtime behavior and the installed English voice on the target Android phone have not yet been tested.
+
+### فارسی
+**تغییر ثبت‌شده**
+- زبان اجباری موتور گفتار به انگلیسی (`en`) تغییر کرد.
+- تمام مسیرهای جایگزینی با صدای فارسی یا هر زبان نصب‌شده دیگری حذف شدند. SIS فقط صدای سیستمی انگلیسی را جست‌وجو می‌کند.
+- تابع تغییر زبان محدود شد تا نتواند صدا را به فارسی یا زبان دیگری تغییر دهد.
+- اگر صدای انگلیسی نصب یا در دسترس نباشد، گفتار غیرفعال می‌ماند و وضعیت نبود صدا گزارش می‌شود؛ برنامه به‌صورت پنهانی از صدای فارسی استفاده نخواهد کرد.
+
+**وضعیت آزمایش**
+- تغییرات کد و گزارش پروژه در GitHub ثبت شده‌اند.
+- رفتار زمان اجرا و صدای انگلیسی نصب‌شده روی گوشی اندرویدی هدف هنوز آزمایش نشده‌اند.
