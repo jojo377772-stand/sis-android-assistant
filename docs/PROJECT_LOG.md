@@ -426,3 +426,14 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 **قدم بعدی**
 - نمونه صدا روی گوشی آزمایش و پروفایل بر اساس صدای واقعی تنظیم شود.
 - پس از ساخت لایه مکالمه، پاسخ‌های هوش مصنوعی به این سرویس صوتی متصل شوند.
+
+
+### Follow-up — Enable the project-level TTS feature | تکمیل — فعال‌سازی قابلیت TTS در تنظیمات پروژه
+
+**English**
+- Enabled Godot's project-level Text to Speech setting in `project.godot`. The native TTS API is disabled by default at the project level, so enabling this setting is required before voice enumeration and speech can work.
+- This is a configuration change based on the official Godot documentation; it has not yet been validated by running the project.
+
+**فارسی**
+- قابلیت Text to Speech در تنظیمات خود پروژه Godot و در فایل `project.godot` فعال شد. رابط TTS بومی Godot به‌صورت پیش‌فرض در سطح پروژه غیرفعال است؛ بنابراین برای شناسایی صداها و پخش گفتار باید این گزینه فعال باشد.
+- این تغییر پیکربندی بر اساس مستندات رسمی Godot انجام شده، اما هنوز با اجرای پروژه اعتبارسنجی نشده است.
