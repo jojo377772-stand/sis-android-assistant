@@ -56,6 +56,38 @@ This file records project decisions, implementation work, tests, and known limit
 
 ---
 
+## 2026-12-10 — First character blockout | ۱۰ دسامبر ۲۰۲۶ — ساخت بلوک اولیه بدن شخصیت
+
+### English
+**User-reported work completed in Godot**
+- Imported and opened the SIS Godot project in the Android editor.
+- Added a CharacterBody3D node named SISCharacter.
+- Added a child MeshInstance3D named BodyMesh.
+- Assigned a BoxMesh to BodyMesh and set its initial dimensions to X=0.7, Y=0.9, Z=0.4.
+
+**Verification status**
+- These editor actions were reported by the user; the scene file has not yet been inspected or run-tested.
+- This is a primitive blockout only, not the final character model or a rigged body.
+
+**Next step**
+- Add a separate head mesh under SISCharacter, then continue with separate articulated limb components.
+
+### فارسی
+**کارهایی که کاربر در Godot انجام آن‌ها را گزارش کرد**
+- پروژه Godot مربوط به SIS در ویرایشگر اندرویدی وارد و باز شد.
+- یک گره CharacterBody3D با نام SISCharacter ساخته شد.
+- یک گره فرزند MeshInstance3D با نام BodyMesh اضافه شد.
+- برای BodyMesh یک BoxMesh تعیین و ابعاد اولیه آن روی X=0.7، Y=0.9 و Z=0.4 تنظیم شد.
+
+**وضعیت تأیید**
+- این اقدامات در محیط ویرایشگر توسط کاربر گزارش شده‌اند؛ هنوز فایل صحنه بررسی یا اجرای آزمایشی نشده است.
+- این فقط بلوک‌بندی اولیه با شکل‌های ساده است و مدل نهایی یا بدن ریگ‌شده محسوب نمی‌شود.
+
+**قدم بعدی**
+- افزودن مش مستقل سر به‌عنوان فرزند SISCharacter و سپس ادامه ساخت اندام‌های جدا و مفصل‌دار.
+
+---
+
 ## Logging policy | سیاست ثبت فعالیت‌ها
 
 ### English
@@ -74,6 +106,6 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 ۲. تصمیم‌ها و نیازمندی‌ها.
 ۳. فایل‌های ایجادشده یا تغییرکرده.
 ۴. آزمایش‌های انجام‌شده و نتیجه آن‌ها.
-۵. ایرادها، محدودیت‌های شناخته‌شده و قدم بعدی.
+۵. ایرادها، محدودیت‌های شناخته‌شده و قدم‌های بعدی.
 
 هر ورودی باید هم فارسی و هم انگلیسی باشد. هیچ قابلیتی را پیش از پیاده‌سازی و آزمایش واقعی، تکمیل‌شده اعلام نکن.
