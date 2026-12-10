@@ -39,5 +39,3 @@ rotation_degrees = Vector3(-48, -28, 0)
 light_energy = 1.35
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_world")
