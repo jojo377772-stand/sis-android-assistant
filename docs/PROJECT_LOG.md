@@ -513,3 +513,12 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 - آخرین نسخه مخزن در Godot وارد و صحنه اصلی اجرا شود.
 - خطاهای Parser، چیدمان پنل گفت‌وگو، نمونه صدای انگلیسی و ردشدن ورودی فارسی در TTS بررسی شوند.
 - سپس یک بک‌اند خصوصی HTTPS برای هوش مصنوعی مستقر و تنظیم شود و درخواست واقعی بدون قراردادن کلیدهای محرمانه در APK آزمایش شود.
+
+
+### Configuration note | نکته پیکربندی
+
+**English**
+- Exposed `ai_backend_url` on the scene's `SISController` node so the HTTPS endpoint can be entered in the Godot Inspector. It remains blank by default; no endpoint or credential is fabricated.
+
+**فارسی**
+- گزینه `ai_backend_url` به گره `SISController` در صحنه اضافه شد تا نشانی HTTPS از طریق Inspector در Godot وارد شود. مقدار آن به‌صورت پیش‌فرض خالی است و هیچ نشانی یا اطلاعات محرمانه‌ای حدس زده نشده است.
