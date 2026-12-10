@@ -383,3 +383,46 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 - آخرین نسخه مخزن در Godot وارد و صحنه اجرا شود.
 - دکمه حافظه، ثبت دستی، باقی‌ماندن اطلاعات پس از راه‌اندازی مجدد برنامه و پاک‌کردن دو مرحله‌ای بررسی شوند.
 - پیش از اتصال حافظه به قابلیت‌های مکالمه، خطاهای احتمالی Parser یا چیدمان برطرف شوند.
+
+
+---
+
+## 2026-12-10 — SIS voice identity foundation | ۱۰ دسامبر ۲۰۲۶ — زیرساخت هویت صوتی SIS
+
+### English
+**Implementation committed**
+- Added `Godot_Project/Scripts/Voice/sis_voice_output.gd`, a wrapper around Godot's native text-to-speech interface.
+- Set an initial restrained hybrid voice profile: pitch 0.94, speaking rate 0.96, and volume 82. The intent is to keep speech mostly natural while slightly lowering pitch and pacing for a subtle synthetic character.
+- Added language-aware voice lookup: prefer the requested Persian system voice, then try English, then use the first available installed voice.
+- Added speech status signals, a stop method, and a callable interface for future dialogue/AI responses.
+- Added `sis_voice_panel.gd` with a simple sample-voice button and stop control; connected both voice service and panel through the main controller.
+- The voice is synthesized by the device's installed TTS engine. No recorded or cloned human voice is included.
+
+**Verification and limitations**
+- Godot's official DisplayServer documentation confirms that native TTS and pitch/rate controls are implemented on Android. See the official API documentation: https://docs.godotengine.org/en/stable/classes/class_displayserver.html
+- Source code has been committed, but the project has not been run in Godot or tested on the target phone.
+- Voice availability, Persian pronunciation, and how strongly the Android TTS engine applies pitch/rate adjustments depend on installed system voices and engine implementation. If Persian is unavailable, the service falls back to English or another installed voice.
+- This is the first voice-output layer, not conversational AI or microphone input. No online AI, speech recognition, or continuous voice conversation is connected yet.
+
+**Next**
+- Test the sample voice on the Android device and adjust the voice profile based on the actual sound.
+- Connect generated AI replies to this voice service when the conversation layer is implemented.
+
+### فارسی
+**پیاده‌سازی ثبت‌شده**
+- فایل `Godot_Project/Scripts/Voice/sis_voice_output.gd` اضافه شد؛ این فایل رابط تبدیل متن به گفتار بومی Godot را مدیریت می‌کند.
+- پروفایل اولیه صدای ترکیبی و ملایم تنظیم شد: زیر و بمی ۰٫۹۴، سرعت گفتار ۰٫۹۶ و بلندی صدا ۸۲. هدف این است که صدا عمدتاً طبیعی بماند، اما با کمی بم‌ترشدن و ریتم کنترل‌شده، هویت مصنوعی ظریفی داشته باشد.
+- انتخاب صدا بر اساس زبان اضافه شد: ابتدا صدای فارسی در سیستم جست‌وجو می‌شود، سپس انگلیسی و در نهایت اولین صدای نصب‌شده در دسترس.
+- سیگنال‌های وضعیت گفتار، امکان توقف و رابط قابل فراخوانی برای اتصال بعدی به مکالمه و پاسخ‌های هوش مصنوعی اضافه شدند.
+- فایل `sis_voice_panel.gd` با دکمه نمونه صدا و کنترل توقف ساخته و هر دو سرویس صدا و پنل از طریق کنترل‌کننده اصلی متصل شدند.
+- صدا توسط موتور TTS نصب‌شده روی خود دستگاه ساخته می‌شود؛ هیچ صدای ضبط‌شده یا شبیه‌سازی‌شده از یک انسان مشخص استفاده نشده است.
+
+**وضعیت آزمایش و محدودیت‌ها**
+- مستندات رسمی Godot تأیید می‌کنند که TTS بومی و کنترل زیر و بمی/سرعت در Android پیاده‌سازی شده‌اند. مرجع API رسمی: https://docs.godotengine.org/en/stable/classes/class_displayserver.html
+- کدها در مخزن ثبت شده‌اند، اما پروژه هنوز در Godot اجرا یا روی گوشی هدف آزمایش نشده است.
+- در دسترس بودن صدا، تلفظ فارسی و میزان اثرگذاری تنظیمات زیر و بمی و سرعت به صداهای نصب‌شده و موتور TTS اندروید بستگی دارد. اگر فارسی موجود نباشد، سرویس به انگلیسی یا صدای دیگری که نصب شده باشد برمی‌گردد.
+- این فقط نخستین لایه خروجی صوتی است، نه هوش مصنوعی مکالمه‌ای یا ورودی میکروفون. هنوز هوش مصنوعی آنلاین، تشخیص گفتار یا مکالمه صوتی پیوسته متصل نشده‌اند.
+
+**قدم بعدی**
+- نمونه صدا روی گوشی آزمایش و پروفایل بر اساس صدای واقعی تنظیم شود.
+- پس از ساخت لایه مکالمه، پاسخ‌های هوش مصنوعی به این سرویس صوتی متصل شوند.
