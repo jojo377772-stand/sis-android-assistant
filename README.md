@@ -1,1 +1,24 @@
-# sis-android-assistant
+# SIS — Social Intelligent Sidekick
+
+SIS is an Android-based, embodied digital companion designed to develop a persistent and distinctive personality through long-term interaction with its user.
+
+SIS is not intended to be a permanently obedient command interface. It should express preferences, disagree respectfully, initiate harmless interactions, remember relevant experiences, and gradually adapt while preserving a stable core identity.
+
+## Project principles
+- **Persistent identity:** core traits remain recognizable over time.
+- **Gradual development:** preferences and habits evolve through experience.
+- **Autonomous initiative:** SIS may choose safe idle activities and initiate appropriate interactions.
+- **Embodied presence:** a 3D character with real locomotion and expressive animation from the first playable prototype.
+- **User agency and safety:** sensitive actions require explicit permission.
+- **Honest intelligence:** distinguish verified knowledge, inference, uncertainty, and remembered experiences.
+
+## Initial technology direction
+- Godot 4 + GDScript: 3D character, animation, locomotion, and autonomy prototype.
+- Android native Kotlin: lifecycle, permissions, foreground service, and floating overlay.
+- Online AI backend: conversation, reasoning, and future planning.
+- User-controlled memory: review, correction, pause, and deletion.
+
+## Repository status
+The initial foundation establishes product principles, architecture notes, and a small Godot autonomy scaffold. It is **not yet a complete Android APK**. Next: verify the Godot project on-device, then build the 3D character and real locomotion before Android overlay integration.
+
+See [Product vision](docs/PRODUCT_VISION.md), [Architecture](docs/ARCHITECTURE.md), and [Roadmap](docs/ROADMAP.md).
