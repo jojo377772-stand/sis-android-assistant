@@ -1,57 +1,43 @@
 extends Node
-## Lightweight local behavior selector.
-## It selects harmless character intents only; it cannot operate phone features.
+## Local, safe intent selector. It never performs device actions.
 
-enum Intent {
-	IDLE,
-	WANDER,
-	LOOK_AROUND,
-	PLAYFUL_GESTURE,
-	SIT
-}
+signal intent_selected(intent: StringName)
 
-signal intent_selected(intent: Intent)
-
-@export var personality: SISPersonalityProfile
-@export_range(2.0, 30.0, 0.5) var decision_interval_seconds: float = 7.0
-@export_range(0.0, 1.0, 0.01) var autonomous_activity: float = 0.65
+@export var decision_interval_seconds: float = 6.5
+@export_range(0.0, 1.0, 0.01) var autonomous_activity: float = 0.72
+@export_range(0.0, 1.0, 0.01) var curiosity: float = 0.75
+@export_range(0.0, 1.0, 0.01) var playfulness: float = 0.65
 
 var _rng := RandomNumberGenerator.new()
-var _time_until_decision: float = 1.0
-
+var _countdown := 1.5
 
 func _ready() -> void:
 	_rng.randomize()
-	if personality == null:
-		personality = SISPersonalityProfile.new()
-
 
 func _process(delta: float) -> void:
-	_time_until_decision -= delta
-	if _time_until_decision > 0.0:
+	_countdown -= delta
+	if _countdown > 0.0:
 		return
+	_countdown = decision_interval_seconds * _rng.randf_range(0.8, 1.25)
+	_choose_intent()
 
-	_time_until_decision = decision_interval_seconds * _rng.randf_range(0.8, 1.25)
-	_choose_next_intent()
-
-
-func _choose_next_intent() -> void:
-	# Low activity means SIS rests more often.
+func _choose_intent() -> void:
 	if _rng.randf() > autonomous_activity:
-		intent_selected.emit(Intent.IDLE)
+		intent_selected.emit(&"IDLE")
 		return
 
-	var curiosity_weight := personality.curiosity
-	var playful_weight := personality.playfulness
-	var wander_weight := 0.35
-	var total := 0.8 + curiosity_weight + playful_weight + wander_weight
+	var idle_weight := 0.8
+	var look_weight := 0.45 + curiosity
+	var play_weight := 0.25 + playfulness
+	var wander_weight := 0.55
+	var total := idle_weight + look_weight + play_weight + wander_weight
 	var roll := _rng.randf() * total
 
-	if roll < 0.8:
-		intent_selected.emit(Intent.IDLE)
-	elif roll < 0.8 + curiosity_weight:
-		intent_selected.emit(Intent.LOOK_AROUND)
-	elif roll < 0.8 + curiosity_weight + playful_weight:
-		intent_selected.emit(Intent.PLAYFUL_GESTURE)
+	if roll < idle_weight:
+		intent_selected.emit(&"IDLE")
+	elif roll < idle_weight + look_weight:
+		intent_selected.emit(&"LOOK_AROUND")
+	elif roll < idle_weight + look_weight + play_weight:
+		intent_selected.emit(&"PLAYFUL_GESTURE")
 	else:
-		intent_selected.emit(Intent.WANDER)
+		intent_selected.emit(&"WANDER")
