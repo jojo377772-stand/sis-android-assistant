@@ -464,3 +464,52 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 **وضعیت آزمایش**
 - تغییرات کد و گزارش پروژه در GitHub ثبت شده‌اند.
 - رفتار زمان اجرا و صدای انگلیسی نصب‌شده روی گوشی اندرویدی هدف هنوز آزمایش نشده‌اند.
+
+
+---
+
+## 2026-12-10 — English voice guard and conversation foundation | ۱۰ دسامبر ۲۰۲۶ — محافظ صدای انگلیسی و زیرساخت مکالمه
+
+### English
+**Implementation committed**
+- Updated `sis_voice_output.gd` to reject Arabic-script Unicode text before it reaches Android TTS. This blocks Persian/Arabic-script input instead of relying only on the selected English voice.
+- Changed the voice test sentence to English and corrected the unavailable-voice status so it no longer suggests a language fallback.
+- Added `Scripts/AI/sis_ai_client.gd`: a minimal HTTPS-only HTTP client that accepts a configurable backend URL and expects a JSON response with a non-empty `reply` field.
+- Added `Scripts/Conversation/sis_chat_panel.gd`: a basic typed chat panel with a transcript and send control.
+- Connected the chat panel and AI client in `sis_controller.gd`. AI replies are displayed and passed to the English-only voice service; non-English-script replies are rejected by the voice guard.
+- The app sends only the current message to the configured backend. Chat history and local memory are not automatically uploaded. No provider API key or secret is embedded in the Android project.
+
+**Verification and limitations**
+- All source changes were committed to GitHub.
+- No Godot parser/runtime test or Android device test has been performed.
+- The backend URL is intentionally blank. Therefore online AI is not operational until a trusted HTTPS backend is deployed and configured.
+- The backend contract currently expects a POST JSON body containing `message` and a JSON response containing `reply`. Authentication, conversation history, streaming responses, consent-based memory retrieval, and robust backend error handling remain future work.
+- The conversation panel uses an initial fixed portrait layout and needs device-size/touch testing.
+- The Unicode guard blocks Arabic-script ranges; it is a script filter, not a full natural-language detector.
+
+**Next**
+- Import the latest repository snapshot into Godot and run the main scene.
+- Check parser errors, the chat panel layout, the English sample voice, and rejection of Persian-script TTS input.
+- Then deploy/configure a private HTTPS AI backend and test a real request without placing secrets in the APK.
+
+### فارسی
+**پیاده‌سازی ثبت‌شده**
+- فایل `sis_voice_output.gd` به‌روزرسانی شد تا متن دارای نویسه‌های خط عربی را پیش از رسیدن به موتور TTS اندروید رد کند. بنابراین مسدودسازی متن فارسی/عربی فقط به انتخاب صدای انگلیسی وابسته نیست.
+- جمله آزمایشی صدا به انگلیسی تغییر کرد و پیام وضعیت نبود صدای انگلیسی اصلاح شد تا دیگر به استفاده از زبان جایگزین اشاره نکند.
+- فایل `Scripts/AI/sis_ai_client.gd` اضافه شد: یک کلاینت HTTP اولیه با الزام HTTPS که نشانی بک‌اند را از تنظیمات می‌گیرد و پاسخ JSON دارای فیلد غیرخالی `reply` را انتظار دارد.
+- فایل `Scripts/Conversation/sis_chat_panel.gd` اضافه شد: پنل اولیه گفت‌وگوی متنی با تاریخچه نمایشی و دکمه ارسال.
+- پنل گفت‌وگو و کلاینت هوش مصنوعی در `sis_controller.gd` به یکدیگر متصل شدند. پاسخ هوش مصنوعی نمایش داده می‌شود و به سرویس صدای انگلیسی فرستاده می‌شود؛ پاسخ دارای نویسه‌های خط عربی توسط محافظ صدا رد خواهد شد.
+- برنامه فقط پیام فعلی را به بک‌اند تنظیم‌شده می‌فرستد. تاریخچه گفت‌وگو و حافظه محلی به‌صورت خودکار بارگذاری نمی‌شوند. هیچ کلید API یا راز ارائه‌دهنده‌ای داخل پروژه اندروید قرار نگرفته است.
+
+**وضعیت آزمایش و محدودیت‌ها**
+- تمام تغییرات منبع در GitHub ثبت شدند.
+- هنوز آزمایش Parser/Runtime در Godot یا آزمایش روی گوشی انجام نشده است.
+- نشانی بک‌اند عمداً خالی است؛ بنابراین هوش مصنوعی آنلاین تا زمان استقرار و تنظیم یک بک‌اند معتبر HTTPS فعال نخواهد بود.
+- قرارداد فعلی بک‌اند، درخواست POST با بدنه JSON شامل `message` و پاسخ JSON شامل `reply` را انتظار دارد. احراز هویت، تاریخچه مکالمه، پاسخ جریانی، بازیابی حافظه با رضایت کاربر و مدیریت کامل خطاهای بک‌اند برای مراحل بعد باقی مانده‌اند.
+- پنل گفت‌وگو از چیدمان ثابت اولیه برای حالت عمودی استفاده می‌کند و باید از نظر اندازه صفحه و لمس روی گوشی آزمایش شود.
+- محافظ Unicode محدوده‌های نویسه‌ای خط عربی را مسدود می‌کند؛ این یک فیلتر خط نوشتاری است، نه تشخیص‌دهنده کامل زبان طبیعی.
+
+**قدم بعدی**
+- آخرین نسخه مخزن در Godot وارد و صحنه اصلی اجرا شود.
+- خطاهای Parser، چیدمان پنل گفت‌وگو، نمونه صدای انگلیسی و ردشدن ورودی فارسی در TTS بررسی شوند.
+- سپس یک بک‌اند خصوصی HTTPS برای هوش مصنوعی مستقر و تنظیم شود و درخواست واقعی بدون قراردادن کلیدهای محرمانه در APK آزمایش شود.
