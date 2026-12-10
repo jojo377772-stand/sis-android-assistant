@@ -202,3 +202,48 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **قدم بعدی**
 - پروژه محلی با آخرین نسخه مخزن به‌روزرسانی و دوباره اجرا شود. اگر خطا باقی ماند، از پنل خطای جدید عکس گرفته شود و محتوای دقیق فایل محلی بررسی شود.
+
+
+---
+
+## 2026-12-10 — Playable character and autonomy integration pass | ۱۰ دسامبر ۲۰۲۶ — مرحله یکپارچه‌سازی شخصیت و رفتارهای اولیه
+
+### English
+**Implementation committed**
+- Reworked `Godot_Project/Scripts/Character/sis_character.gd` into a procedural robot character with separate torso, head, shoulder, elbow, hip, and knee pivots.
+- Added local animation states for idle, wandering-in-place, looking around, playful arm gesture, and a basic sit pose.
+- Reworked `Godot_Project/Scripts/Autonomy/autonomous_brain.gd` to emit StringName intents, avoiding a custom enum type in the signal signature.
+- Added `Godot_Project/Scripts/Autonomy/sis_controller.gd` to connect autonomy decisions to character animation.
+- Updated `Godot_Project/Scenes/main.tscn` with the character, controller, camera, light, and a simple floor stage.
+- Removed an unresolved environment resource reference from the scene before committing the corrected scene.
+
+**Verification and limitations**
+- Changes are committed to the GitHub repository.
+- No Godot runtime is available in this development environment, so parser validation, visual inspection, frame-rate testing, and Android device testing have not been performed.
+- The current character remains a procedural blockout made from primitive meshes. The motion is local animation; wandering does not yet translate the character through the world.
+- This is an implementation milestone, not a complete SIS product. Online AI, persistent memory, speech, Android-native overlay/service, permission flows, and APK packaging remain future work.
+
+**Next steps**
+- Import the latest repository snapshot into Godot and run the main scene.
+- Fix any engine-version or parser issues reported by Godot before adding more systems.
+- Continue toward authored 3D art, true locomotion/navigation, voice interaction, online AI, memory, and Android integration.
+
+### فارسی
+**پیاده‌سازی ثبت‌شده**
+- فایل `Godot_Project/Scripts/Character/sis_character.gd` بازنویسی شد تا شخصیت رباتی رویه‌ای با محورهای جداگانه تنه، سر، شانه، آرنج، لگن و زانو بسازد.
+- حالت‌های انیمیشن محلی برای حالت عادی، قدم‌زدن نمایشی درجا، نگاه‌کردن به اطراف، حرکت نمایشی دست و حالت ساده نشستن اضافه شدند.
+- فایل `Godot_Project/Scripts/Autonomy/autonomous_brain.gd` بازنویسی شد تا قصدهای رفتاری را با نوع StringName ارسال کند و از ارجاع به نوع enum سفارشی در امضای سیگنال پرهیز شود.
+- فایل `Godot_Project/Scripts/Autonomy/sis_controller.gd` اضافه شد تا تصمیم‌های موتور رفتار را به انیمیشن شخصیت متصل کند.
+- فایل `Godot_Project/Scenes/main.tscn` با شخصیت، کنترل‌کننده، دوربین، نور و کف ساده صحنه به‌روزرسانی شد.
+- ارجاع به منبع محیطی تعریف‌نشده از صحنه حذف شد تا فایل صحنه به منبع ناموجود وابسته نباشد.
+
+**وضعیت آزمایش و محدودیت‌ها**
+- تغییرات در مخزن GitHub ثبت شده‌اند.
+- در محیط توسعه فعلی موتور Godot در دسترس نیست؛ بنابراین اعتبارسنجی Parser، بررسی بصری، آزمایش نرخ فریم و آزمایش روی گوشی انجام نشده‌اند.
+- شخصیت فعلی همچنان یک بلوک‌بندی رویه‌ای با مش‌های هندسی ساده است. حرکت‌ها انیمیشن محلی‌اند و حالت قدم‌زدن هنوز شخصیت را در محیط جابه‌جا نمی‌کند.
+- این یک مرحله پیاده‌سازی است، نه محصول کامل SIS. هوش مصنوعی آنلاین، حافظه پایدار، گفتار، سرویس و پنجره شناور بومی اندروید، جریان مجوزها و بسته‌بندی APK هنوز باقی مانده‌اند.
+
+**قدم‌های بعدی**
+- آخرین نسخه مخزن در Godot وارد و صحنه اصلی اجرا شود.
+- هر خطای Parser یا ناسازگاری نسخه موتور پیش از افزودن سامانه‌های بعدی برطرف شود.
+- توسعه به سمت طراحی هنری سه‌بعدی، حرکت واقعی و مسیریابی، تعامل صوتی، هوش مصنوعی آنلاین، حافظه و یکپارچه‌سازی اندروید ادامه یابد.
