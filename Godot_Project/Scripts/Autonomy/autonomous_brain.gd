@@ -2,8 +2,6 @@ extends Node
 ## Lightweight local behavior selector.
 ## It selects harmless character intents only; it cannot operate phone features.
 
-signal intent_selected(intent: Intent)
-
 enum Intent {
 	IDLE,
 	WANDER,
@@ -11,6 +9,8 @@ enum Intent {
 	PLAYFUL_GESTURE,
 	SIT
 }
+
+signal intent_selected(intent: Intent)
 
 @export var personality: SISPersonalityProfile
 @export_range(2.0, 30.0, 0.5) var decision_interval_seconds: float = 7.0
