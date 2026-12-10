@@ -247,3 +247,14 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 - آخرین نسخه مخزن در Godot وارد و صحنه اصلی اجرا شود.
 - هر خطای Parser یا ناسازگاری نسخه موتور پیش از افزودن سامانه‌های بعدی برطرف شود.
 - توسعه به سمت طراحی هنری سه‌بعدی، حرکت واقعی و مسیریابی، تعامل صوتی، هوش مصنوعی آنلاین، حافظه و یکپارچه‌سازی اندروید ادامه یابد.
+
+
+### Follow-up | تکمیل اتصال پروفایل شخصیت
+
+**English**
+- Connected the autonomy selector's curiosity and playfulness weights to the existing SISPersonalityProfile resource. If no profile is assigned in the editor, the selector creates the baseline profile at runtime.
+- This source change is committed but remains untested in Godot.
+
+**فارسی**
+- وزن‌های کنجکاوی و بازیگوشی در انتخاب‌گر رفتار به منبع SISPersonalityProfile متصل شدند. اگر در ویرایشگر پروفایلی تعیین نشده باشد، انتخاب‌گر هنگام اجرا پروفایل پایه را می‌سازد.
+- این تغییر در مخزن ثبت شده، اما هنوز در Godot آزمایش نشده است.
