@@ -7,7 +7,14 @@
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
 size = Vector2(12, 12)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_character"]\nradius = 0.38\nheight = 2.5\n\n[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]\nsize = Vector3(12, 0.2, 12)\n\n[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_character"]
+radius = 0.38
+height = 2.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(12, 0.2, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
 albedo_color = Color(0.075, 0.105, 0.13, 1)
 metallic = 0.25
 roughness = 0.72
@@ -16,6 +23,10 @@ roughness = 0.72
 
 [node name="SISCharacter" type="CharacterBody3D" parent="."]
 script = ExtResource("2_character")
+
+[node name="CharacterCollision" type="CollisionShape3D" parent="SISCharacter"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_character")
 
 [node name="AutonomousBrain" type="Node" parent="."]
 script = ExtResource("1_brain")
@@ -28,7 +39,13 @@ position = Vector3(0, -0.08, 0)
 mesh = SubResource("PlaneMesh_floor")
 surface_material_override/0 = SubResource("StandardMaterial3D_floor")
 
-[node name="FloorBody" type="StaticBody3D" parent="."]\nposition = Vector3(0, -0.18, 0)\n\n[node name="FloorCollision" type="CollisionShape3D" parent="FloorBody"]\nshape = SubResource("BoxShape3D_floor")\n\n[node name="Camera3D" type="Camera3D" parent="."]
+[node name="FloorBody" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.18, 0)
+
+[node name="FloorCollision" type="CollisionShape3D" parent="FloorBody"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Camera3D" type="Camera3D" parent="."]
 position = Vector3(0, 2.55, 6.8)
 rotation_degrees = Vector3(-10, 0, 0)
 current = true
@@ -38,4 +55,3 @@ fov = 42.0
 rotation_degrees = Vector3(-48, -28, 0)
 light_energy = 1.35
 shadow_enabled = true
-
