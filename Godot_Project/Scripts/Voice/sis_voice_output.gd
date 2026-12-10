@@ -1,6 +1,6 @@
 extends Node
-## Native platform TTS wrapper with a restrained human/robot voice profile.
-## Actual voice quality and language availability depend on voices installed on Android.
+## English-only native TTS with a restrained human/robot voice profile.
+## No Persian or other-language fallback is permitted.
 
 signal speech_started
 signal speech_finished
@@ -9,7 +9,8 @@ signal speech_unavailable(reason: String)
 @export_range(0.0, 2.0, 0.01) var voice_pitch: float = 0.94
 @export_range(0.1, 2.0, 0.01) var voice_rate: float = 0.96
 @export_range(0, 100, 1) var voice_volume: int = 82
-@export var preferred_language: String = "fa"
+
+const REQUIRED_LANGUAGE := "en"
 
 var _voice_id := ""
 var _was_speaking := false
@@ -39,7 +40,7 @@ func speak_text(text: String, interrupt: bool = true) -> bool:
 	if _voice_id.is_empty():
 		_resolve_voice()
 	if _voice_id.is_empty():
-		speech_unavailable.emit("No installed system voice was found.")
+		speech_unavailable.emit("No English system voice is installed or available.")
 		return false
 
 	DisplayServer.tts_speak(
@@ -59,18 +60,15 @@ func stop_speaking() -> void:
 		DisplayServer.tts_stop()
 
 func set_language(language_code: String) -> bool:
-	var clean_code := language_code.strip_edges().to_lower()
-	if clean_code.is_empty():
+	if language_code.strip_edges().to_lower() != REQUIRED_LANGUAGE:
 		return false
-	preferred_language = clean_code
-	_voice_id = ""
 	_resolve_voice()
 	return not _voice_id.is_empty()
 
 func get_voice_status() -> Dictionary:
 	return {
 		"available": not _voice_id.is_empty(),
-		"language": preferred_language,
+		"language": REQUIRED_LANGUAGE,
 		"voice_id": _voice_id,
 		"pitch": voice_pitch,
 		"rate": voice_rate
@@ -80,22 +78,6 @@ func _resolve_voice() -> void:
 	_voice_id = ""
 	if not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		return
-
-	var language_voices := DisplayServer.tts_get_voices_for_language(preferred_language)
-	if not language_voices.is_empty():
-		_voice_id = language_voices[0]
-		return
-
-	# Persian may not be installed on every Android device. Prefer a natural
-	# English fallback rather than passing an invalid voice identifier.
-	if preferred_language != "en":
-		var english_voices := DisplayServer.tts_get_voices_for_language("en")
-		if not english_voices.is_empty():
-			_voice_id = english_voices[0]
-			return
-
-	var all_voices := DisplayServer.tts_get_voices()
-	if not all_voices.is_empty():
-		var first_voice: Variant = all_voices[0]
-		if first_voice is Dictionary:
-			_voice_id = str(first_voice.get("id", ""))
+	var english_voices := DisplayServer.tts_get_voices_for_language(REQUIRED_LANGUAGE)
+	if not english_voices.is_empty():
+		_voice_id = english_voices[0]
