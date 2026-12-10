@@ -336,3 +336,50 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 **قدم بعدی**
 - نسخه به‌روزشده در Godot وارد و اجرا شود؛ خروجی Parser/Runtime بررسی شود و ماندگاری یک ترجیح آزمایشی پس از بستن و بازکردن برنامه و پاک‌شدن داده‌ها با دستور پاک‌سازی بررسی شود.
 - پیش از اتصال حافظه به خلاصه‌سازی خودکار مکالمه‌ها، رابط روشن مرور حافظه و رضایت کاربر ساخته شود.
+
+
+---
+
+## 2026-12-10 — Explicit memory review panel and scene repair | ۱۰ دسامبر ۲۰۲۶ — پنل مدیریت حافظه و اصلاح صحنه
+
+### English
+**Implementation committed**
+- Added `Godot_Project/Scripts/Memory/sis_memory_panel.gd`, a touch-oriented in-app memory panel.
+- Added manual memory entry with selectable general, preference, project, and reminder categories.
+- Added manual preference entry using a key/value pair.
+- Added a visible list of stored recent memories and preferences.
+- Added a two-step clear-memory action to reduce accidental deletion.
+- Connected the panel to the memory store through `sis_controller.gd`. The panel is opened using the on-screen “SIS • حافظه” button.
+- Rewrote `Scenes/main.tscn` with clean Godot text formatting and restored the character/floor collision nodes. This corrects malformed literal newline sequences found in the fetched scene content and restores the intended collision setup.
+
+**Verification and limitations**
+- Source changes are committed to GitHub.
+- Godot parsing, mobile layout, touch input, persistence, and runtime behavior have not yet been tested. The panel layout may need tuning on the target phone.
+- Memory is still manual: no conversation is automatically recorded, and no online AI can read these entries yet.
+- The sensitive-content filter remains a basic safeguard, not a semantic privacy scanner.
+
+**Next**
+- Import the latest repository snapshot into Godot and run the scene.
+- Verify the memory button, manual entry, app-restart persistence, and two-step clear operation.
+- Fix any parser or layout issues found before connecting memory to conversation features.
+
+### فارسی
+**پیاده‌سازی ثبت‌شده**
+- فایل `Godot_Project/Scripts/Memory/sis_memory_panel.gd` به‌عنوان پنل لمسی مدیریت حافظه داخل برنامه اضافه شد.
+- امکان ثبت دستی خاطره با دسته‌بندی عمومی، ترجیح، پروژه و یادآوری اضافه شد.
+- امکان ثبت دستی ترجیحات با جفت کلید و مقدار اضافه شد.
+- فهرست قابل مشاهده خاطرات اخیر و ترجیحات ذخیره‌شده اضافه شد.
+- پاک‌کردن حافظه به‌صورت دو مرحله‌ای طراحی شد تا احتمال حذف تصادفی کمتر شود.
+- پنل از طریق `sis_controller.gd` به سرویس حافظه متصل شد. دکمه روی صفحه با عنوان «SIS • حافظه» پنل را باز می‌کند.
+- فایل `Scenes/main.tscn` با قالب متنی سالم Godot بازنویسی شد و گره‌های برخورد شخصیت و کف دوباره در صحنه قرار گرفتند. این کار رشته‌های خط جدید خراب و لفظی موجود در محتوای دریافت‌شده صحنه را اصلاح می‌کند و تنظیم برخورد موردنظر را برمی‌گرداند.
+
+**وضعیت آزمایش و محدودیت‌ها**
+- تغییرات منبع در GitHub ثبت شده‌اند.
+- Parser در Godot، چیدمان موبایل، لمس، ماندگاری اطلاعات و رفتار زمان اجرا هنوز آزمایش نشده‌اند. ممکن است چیدمان پنل روی گوشی هدف به تنظیم نیاز داشته باشد.
+- حافظه هنوز دستی است: هیچ مکالمه‌ای خودکار ذخیره نمی‌شود و هوش مصنوعی آنلاین هنوز امکان خواندن این موارد را ندارد.
+- فیلتر محتوای حساس همچنان یک محافظ اولیه است و اسکن معنایی کامل حریم خصوصی نیست.
+
+**قدم بعدی**
+- آخرین نسخه مخزن در Godot وارد و صحنه اجرا شود.
+- دکمه حافظه، ثبت دستی، باقی‌ماندن اطلاعات پس از راه‌اندازی مجدد برنامه و پاک‌کردن دو مرحله‌ای بررسی شوند.
+- پیش از اتصال حافظه به قابلیت‌های مکالمه، خطاهای احتمالی Parser یا چیدمان برطرف شوند.
