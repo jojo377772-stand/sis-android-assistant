@@ -5,6 +5,9 @@ config_version=5
 config/name="SIS"
 run/main_scene="res://Scenes/main.tscn"
 
+[audio]
+general/text_to_speech=true
+
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
