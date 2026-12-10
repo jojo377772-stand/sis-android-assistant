@@ -1,7 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Autonomy/autonomous_brain.gd" id="1_brain"]
 [ext_resource type="Script" path="res://Scripts/Character/sis_character.gd" id="2_character"]
+[ext_resource type="Script" path="res://Scripts/Autonomy/sis_controller.gd" id="3_controller"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(12, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.075, 0.105, 0.13, 1)
+metallic = 0.25
+roughness = 0.72
 
 [node name="SIS" type="Node3D"]
 
@@ -11,12 +20,24 @@ script = ExtResource("2_character")
 [node name="AutonomousBrain" type="Node" parent="."]
 script = ExtResource("1_brain")
 
+[node name="SISController" type="Node" parent="."]
+script = ExtResource("3_controller")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
 [node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(3, 2.8, 5.2)
-rotation_degrees = Vector3(-14, 28, 0)
+position = Vector3(0, 2.55, 6.8)
+rotation_degrees = Vector3(-10, 0, 0)
 current = true
+fov = 42.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-42, -28, 0)
+rotation_degrees = Vector3(-48, -28, 0)
 light_energy = 1.35
 shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
