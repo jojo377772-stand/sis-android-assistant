@@ -1,8 +1,22 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Autonomy/autonomous_brain.gd" id="1_brain"]
+[ext_resource type="Script" path="res://Scripts/Character/sis_character.gd" id="2_character"]
 
 [node name="SIS" type="Node3D"]
 
+[node name="SISCharacter" type="CharacterBody3D" parent="."]
+script = ExtResource("2_character")
+
 [node name="AutonomousBrain" type="Node" parent="."]
 script = ExtResource("1_brain")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(3, 2.8, 5.2)
+rotation_degrees = Vector3(-14, 28, 0)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-42, -28, 0)
+light_energy = 1.35
+shadow_enabled = true
