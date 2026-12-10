@@ -139,3 +139,37 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 ۵. ایرادها، محدودیت‌های شناخته‌شده و قدم‌های بعدی.
 
 هر ورودی باید هم فارسی و هم انگلیسی باشد. هیچ قابلیتی را پیش از پیاده‌سازی و آزمایش واقعی، تکمیل‌شده اعلام نکن.
+
+---
+
+## 2026-12-10 — Procedural character prototype | ۱۰ دسامبر ۲۰۲۶ — نمونه اولیه شخصیت رویه‌ای
+
+### English
+**Implementation**
+- Added Scripts/Character/sis_character.gd, which creates a robot blockout from separate runtime mesh nodes: torso, head, face panel, illuminated eyes, neck, shoulders, upper/lower arms, hands, thighs, shins, knees, and feet.
+- Added a simple in-place limb swing preview so arm and leg parts visibly articulate.
+- Updated Scenes/main.tscn to attach the character script and add a camera and directional light.
+- This code-based prototype is intended to replace repetitive manual node creation and provide a foundation for later rigging and final art.
+
+**Limitations and verification**
+- Files have been committed to GitHub, but have not yet been imported and run in the user's Godot editor.
+- The current motion is a basic walk-in-place preview, not locomotion across the environment and not a finished animation system.
+- The user's manually added editor nodes may exist only in the local project; the updated repository scene is now the authoritative version for the next project refresh.
+
+**Next step**
+- Refresh the project from the updated repository, run the main scene, and report any parser/runtime errors or visual issues before expanding the model.
+
+### فارسی
+**پیاده‌سازی**
+- فایل Scripts/Character/sis_character.gd اضافه شد. این اسکریپت بلوک‌بندی ربات را با مش‌های جداگانه در زمان اجرا می‌سازد: تنه، سر، پنل چهره، چشم‌های نورانی، گردن، شانه‌ها، بازوهای بالا و پایین، دست‌ها، ران‌ها، ساق‌ها، زانوها و پاها.
+- یک حرکت نمایشی ساده درجا اضافه شد تا مفصل‌های دست و پا قابل مشاهده باشند.
+- فایل Scenes/main.tscn به‌روزرسانی شد تا اسکریپت شخصیت، دوربین و نور جهت‌دار را در صحنه اصلی قرار دهد.
+- هدف این نمونه کدنویسی‌شده، جایگزین‌کردن ساخت دستی و تکراری گره‌ها و فراهم‌کردن پایه‌ای برای ریگ و طراحی نهایی است.
+
+**محدودیت‌ها و وضعیت آزمایش**
+- فایل‌ها در GitHub ثبت شده‌اند، اما هنوز در Godot گوشی کاربر وارد و اجرا نشده‌اند.
+- حرکت فعلی فقط نمایش ساده راه‌رفتن درجا است؛ حرکت جابه‌جایی در محیط و سامانه انیمیشن نهایی هنوز پیاده‌سازی نشده‌اند.
+- ممکن است گره‌هایی که کاربر دستی در ویرایشگر ساخته، فقط در نسخه محلی باشند؛ برای به‌روزرسانی بعدی، صحنه موجود در مخزن نسخه مرجع خواهد بود.
+
+**قدم بعدی**
+- پروژه از مخزن به‌روزرسانی و صحنه اصلی اجرا شود؛ سپس خطاهای احتمالی یا ایرادهای ظاهری گزارش شوند تا پیش از توسعه بیشتر اصلاح شوند.
