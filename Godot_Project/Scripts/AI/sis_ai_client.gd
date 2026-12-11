@@ -6,6 +6,7 @@ signal reply_received(reply: String)
 signal request_failed(reason: String)
 
 @export var backend_url: String = ""
+@export var backend_token: String = ""
 @export_range(5, 120, 1) var timeout_seconds: int = 45
 
 var _http: HTTPRequest
@@ -32,7 +33,11 @@ func send_message(message: String) -> bool:
 		return false
 
 	var payload := {"message": clean_message}
-	var headers := PackedStringArray(["Content-Type: application/json", "Accept: application/json"])
+	var token := backend_token.strip_edges()
+	if token.is_empty():
+		request_failed.emit("Backend access token is not configured yet.")
+		return false
+	var headers := PackedStringArray(["Content-Type: application/json", "Accept: application/json", "Authorization: Bearer " + token])
 	var error := _http.request(backend_url, headers, HTTPClient.METHOD_POST, JSON.stringify(payload))
 	if error != OK:
 		request_failed.emit("Could not start the network request. Error: " + str(error))
