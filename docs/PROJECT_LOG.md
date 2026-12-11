@@ -551,3 +551,28 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **وضعیت تأیید / قدم بعدی**
 - اصلاح در GitHub ثبت شده، اما هنوز در ویرایشگر Godot کاربر دوباره وارد یا Parse نشده است. نسخه به‌روزشده مخزن را وارد کن و پنل Output را برای خطاهای باقی‌مانده بررسی کن.
+
+
+---
+
+## 2026-12-11 — First successful Android-editor run after parser fix | ۱۱ دسامبر ۲۰۲۶ — نخستین اجرای موفق پس از رفع خطای Parser
+
+### English
+**User-reported result**
+- The user imported the corrected repository snapshot into the Android Godot editor.
+- The user reported that the project ran successfully after pressing the Play button.
+- This confirms a successful launch as reported by the user; character appearance, UI interaction, voice output, AI connectivity, and device performance have not yet been verified.
+
+**Next**
+- Inspect the running scene visually and check whether the character and on-screen controls appear as expected.
+- Then test individual features in a controlled order.
+
+### فارسی
+**نتیجه گزارش‌شده توسط کاربر**
+- کاربر نسخه اصلاح‌شده مخزن را در ویرایشگر اندرویدی Godot وارد کرد.
+- کاربر گزارش داد که پس از زدن دکمه Play، پروژه با موفقیت اجرا شد.
+- این موضوع اجرای موفق برنامه را طبق گزارش کاربر تأیید می‌کند؛ اما ظاهر شخصیت، تعامل با رابط کاربری، خروجی صدا، اتصال هوش مصنوعی و عملکرد دستگاه هنوز بررسی نشده‌اند.
+
+**قدم بعدی**
+- صحنه در حال اجرا از نظر ظاهری بررسی شود و حضور شخصیت و کنترل‌های روی صفحه تأیید شود.
+- سپس قابلیت‌ها به‌ترتیب و جداگانه آزمایش شوند.
