@@ -63,6 +63,7 @@ func _on_intent_selected(intent: StringName) -> void:
 
 func _on_message_submitted(message: String) -> void:
 	_pending_message = message
+	brain.register_interaction(message)
 	chat_panel.add_message("You", message)
 	chat_panel.set_waiting(true)
 	if ai_client.backend_url.is_empty() or ai_client.backend_token.is_empty():
@@ -72,7 +73,7 @@ func _on_message_submitted(message: String) -> void:
 
 func _reply_offline() -> void:
 	chat_panel.set_waiting(false)
-	var offline_reply: String = local_mind.generate_reply(_pending_message, memory_store, brain.personality)
+	var offline_reply: String = local_mind.generate_reply(_pending_message, memory_store, brain.personality, brain.current_mood)
 	chat_panel.add_message("SIS", offline_reply)
 	_pending_message = ""
 	# All spoken replies pass through the existing English-only voice service.
