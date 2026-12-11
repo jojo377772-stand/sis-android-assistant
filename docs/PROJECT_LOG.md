@@ -705,3 +705,34 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **قدم بعدی**
 - ابتدا بررسی شود زاویه دوربین اصلاح‌شده صورت SIS را نشان می‌دهد؛ سپس راه‌اندازی بک‌اند و مکالمه ادامه پیدا کند.
+
+
+---
+
+## 2026-12-11 — Camera framing confirmed; shadow deferred to art pass | ۱۱ دسامبر ۲۰۲۶ — تأیید قاب‌بندی دوربین و موکول‌شدن سایه به مرحله طراحی
+
+### English
+**User-reported result**
+- The user confirmed that the updated camera angle now shows the robot correctly from the front.
+- The user noticed a dark/black shadow on the robot. They chose to defer this visual issue until the dedicated character-art pass, when the robot's appearance, materials, and lighting will be refined together.
+
+**Decision / next steps**
+- Keep the current camera framing as the accepted prototype baseline.
+- Do not make a separate shadow adjustment now; revisit it during the visual polish pass.
+- Continue development on the core SIS functionality. The current procedural character remains a placeholder, not final art.
+
+**Verification limits**
+- Camera framing is confirmed by the user's device report. The cause of the dark shadow has not been diagnosed, and no lighting/material fix has been attempted.
+
+### فارسی
+**نتیجه گزارش‌شده توسط کاربر**
+- کاربر تأیید کرد که زاویه جدید دوربین درست شده و ربات از روبه‌رو دیده می‌شود.
+- کاربر یک سایه تیره/سیاه روی ربات مشاهده کرد، اما تصمیم گرفت اصلاح آن را به مرحله اختصاصی طراحی ظاهری موکول کند تا ظاهر شخصیت، متریال‌ها و نورپردازی با هم بهبود پیدا کنند.
+
+**تصمیم و قدم‌های بعدی**
+- قاب‌بندی فعلی دوربین به‌عنوان مبنای پذیرفته‌شده نمونه اولیه حفظ شود.
+- فعلاً اصلاح جداگانه‌ای برای سایه انجام نشود؛ در مرحله پرداخت نهایی ظاهر دوباره بررسی شود.
+- توسعه قابلیت‌های اصلی SIS ادامه پیدا کند. شخصیت رویه‌ای فعلی هنوز نمونه موقت است و طراحی هنری نهایی محسوب نمی‌شود.
+
+**محدودیت تأیید**
+- درست‌شدن قاب‌بندی دوربین طبق گزارش کاربر تأیید شده است. علت سایه سیاه هنوز تشخیص داده نشده و هیچ اصلاحی در نور یا متریال انجام نشده است.
