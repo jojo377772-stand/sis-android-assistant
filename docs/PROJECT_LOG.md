@@ -601,3 +601,28 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **قدم بعدی**
 - از صحنه در حال اجرا اسکرین‌شات گرفته شود و قاب‌بندی شخصیت و رابط قابل مشاهده پیش از آزمایش تعامل‌ها بررسی شود.
+
+
+---
+
+## 2026-12-11 — First visual review of running SIS scene | ۱۱ دسامبر ۲۰۲۶ — نخستین بررسی تصویری صحنه در حال اجرای SIS
+
+### English
+**Observed in the user's screenshot**
+- The procedural 3D robot is visible near the center of the scene, standing on the floor.
+- The voice test panel is visible near the upper-left of the game viewport; its text and controls appear very small at this editor viewport size and some labels appear crowded.
+- The conversation panel is visible along the bottom and reports that SIS is ready for a message, while also correctly indicating that an HTTPS AI backend has not yet been configured.
+- The screenshot confirms visibility of the robot and both UI panels, but does not establish that voice playback, touch interaction, or AI requests work.
+
+**Next**
+- Test the English voice sample using the voice panel's test button. Record whether audible English speech plays; do not infer success from the panel being visible.
+
+### فارسی
+**موارد مشاهده‌شده در اسکرین‌شات کاربر**
+- ربات سه‌بعدی رویه‌ای نزدیک مرکز صحنه و روی زمین دیده می‌شود.
+- پنل آزمایش صدا در بخش بالای سمت چپ نمای بازی دیده می‌شود؛ متن و کنترل‌های آن در این اندازه از نمای ویرایشگر کوچک هستند و بعضی برچسب‌ها فشرده به نظر می‌رسند.
+- پنل مکالمه در پایین صفحه دیده می‌شود و اعلام می‌کند SIS آماده دریافت پیام است؛ هم‌زمان به‌درستی نشان می‌دهد که هنوز بک‌اند هوش مصنوعی HTTPS پیکربندی نشده است.
+- تصویر دیده‌شدن ربات و هر دو پنل را تأیید می‌کند، اما عملکرد واقعی پخش صدا، لمس کنترل‌ها یا ارسال درخواست هوش مصنوعی را ثابت نمی‌کند.
+
+**قدم بعدی**
+- نمونه صدای انگلیسی با دکمه آزمایش پنل صدا امتحان شود. شنیده‌شدن گفتار انگلیسی گزارش شود؛ صرف دیده‌شدن پنل به‌معنای موفقیت پخش صدا نیست.
