@@ -522,3 +522,32 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **فارسی**
 - گزینه `ai_backend_url` به گره `SISController` در صحنه اضافه شد تا نشانی HTTPS از طریق Inspector در Godot وارد شود. مقدار آن به‌صورت پیش‌فرض خالی است و هیچ نشانی یا اطلاعات محرمانه‌ای حدس زده نشده است.
+
+
+---
+
+## 2026-12-11 — Fix memory panel GDScript type inference error | ۱۱ دسامبر ۲۰۲۶ — رفع خطای استنتاج نوع در پنل حافظه
+
+### English
+**Issue observed on the user's Android Godot editor**
+- The Output panel reported a parse error in `Scripts/Memory/sis_memory_panel.gd` at line 133: Godot could not infer the type of the local `category` variable from an untyped array lookup.
+- This dependency parse failure caused `sis_controller.gd` to fail compilation as well; the controller error was downstream, not necessarily a defect in the controller itself.
+
+**Fix committed**
+- Declared the category names as a typed `Array[String]` and declared the selected `category` variable explicitly as `String`.
+- No memory categories or intended behavior were changed.
+
+**Verification status / next step**
+- The fix is committed to GitHub, but has not yet been imported or parsed by the user's Godot editor. Re-import the updated repository snapshot and check the Output panel for any remaining errors.
+
+### فارسی
+**خطای مشاهده‌شده در Godot اندروید کاربر**
+- پنل Output در خط ۱۳۳ فایل `Scripts/Memory/sis_memory_panel.gd` خطای Parse گزارش کرد: Godot نتوانست نوع متغیر محلی `category` را از خروجی یک آرایه بدون نوع مشخص تشخیص دهد.
+- به همین دلیل کامپایل وابسته `sis_controller.gd` نیز شکست خورد؛ خطای کنترل‌کننده پیامد خطای فایل حافظه بود و لزوماً ایراد مستقلی در خود کنترل‌کننده نیست.
+
+**اصلاح ثبت‌شده**
+- نوع آرایه نام دسته‌بندی‌ها به‌صورت `Array[String]` و نوع متغیر انتخاب‌شده `category` به‌صورت صریح `String` تعریف شد.
+- دسته‌بندی‌های حافظه و رفتار موردنظر تغییر نکردند.
+
+**وضعیت تأیید / قدم بعدی**
+- اصلاح در GitHub ثبت شده، اما هنوز در ویرایشگر Godot کاربر دوباره وارد یا Parse نشده است. نسخه به‌روزشده مخزن را وارد کن و پنل Output را برای خطاهای باقی‌مانده بررسی کن.
