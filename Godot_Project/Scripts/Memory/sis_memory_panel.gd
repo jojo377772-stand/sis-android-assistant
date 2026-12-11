@@ -13,7 +13,7 @@ var _clear_button: Button
 var _clear_armed := false
 
 func _ready() -> void:
-	layer = 10
+	layer = 20
 	_build_ui()
 
 func setup(store: Node) -> void:
@@ -29,20 +29,26 @@ func _build_ui() -> void:
 
 	var toggle := Button.new()
 	toggle.text = "SIS • حافظه"
-	toggle.position = Vector2(16, 36)
+	toggle.position = Vector2(370, 16)
 	toggle.size = Vector2(190, 54)
 	toggle.pressed.connect(_toggle_panel)
 	root.add_child(toggle)
 
 	_panel = PanelContainer.new()
-	_panel.position = Vector2(16, 104)
-	_panel.size = Vector2(688, 1080)
+	_panel.position = Vector2(370, 78)
+	_panel.size = Vector2(688, 470)
 	_panel.visible = false
 	root.add_child(_panel)
 
+	var scroll_all := ScrollContainer.new()
+	scroll_all.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll_all.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_panel.add_child(scroll_all)
+
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 12)
-	_panel.add_child(outer)
+	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll_all.add_child(outer)
 
 	var heading := Label.new()
 	heading.text = "مدیریت حافظه SIS"
