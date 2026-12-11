@@ -39,9 +39,9 @@ func generate_reply(message: String, memory_store: Node = null, personality: Res
 	if _contains_any(lower, ["like", "prefer", "favorite", "دوست داری", "علاقه", "ترجیح"]):
 		var playful := 0.65
 		if personality != null:
-			var trait: Variant = personality.get("playfulness")
-			if trait != null:
-				playful = float(trait)
+			var playfulness_value: Variant = personality.get("playfulness")
+			if playfulness_value != null:
+				playful = float(playfulness_value)
 		if playful >= 0.6:
 			return "I lean toward curious conversations, playful experiments, and figuring things out together. My core traits stay stable, while your preferences belong in a separate memory."
 		return "I prefer thoughtful conversations and learning through small experiments. Your preferences can be saved separately from my core personality."
