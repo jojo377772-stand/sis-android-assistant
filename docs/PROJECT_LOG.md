@@ -787,3 +787,34 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **قدم بعدی**
 - بک‌اند مستقر شود، مقادیر محرمانه در تنظیمات میزبانی وارد شوند، مسیر `/health` بررسی شود و سپس نشانی و توکن در کنترل‌کننده Godot تنظیم و یک پاسخ واقعی انگلیسی روی گوشی آزمایش شود.
+
+
+---
+
+## 2026-12-11 — OpenAI provider selected and Render configured | ۱۱ دسامبر ۲۰۲۶ — انتخاب سرویس OpenAI و تنظیم اولیه Render
+
+### English
+**Decisions and configuration**
+- Selected the official OpenAI API as the initial provider.
+- Selected `gpt-6-luna` as the cost-conscious starting model for everyday companion conversation; model selection can be revised after real-device quality and cost testing.
+- Configured Render environment variable names and non-secret values: `AI_BASE_URL=https://api.openai.com/v1/chat/completions` and `AI_MODEL=gpt-6-luna`.
+- Removed the hard-coded temperature parameter from the provider request so the backend uses model defaults.
+- The Render service `sis-ai-backend` was created and its first deployment reached the `live` state.
+
+**Still required**
+- The user must create an OpenAI API key and add it to Render as `AI_API_KEY`; it must not be sent in chat or placed in Godot.
+- `SIS_API_TOKEN` still needs to be set as a Render secret and entered into the private prototype's Godot controller export field. The token must be treated as prototype-only because a value embedded in an APK can be extracted.
+- A successful `/health` HTTP check and a real AI request have not yet been independently verified after the latest code commit.
+
+### فارسی
+**تصمیم‌ها و تنظیمات**
+- سرویس رسمی OpenAI API به‌عنوان ارائه‌دهنده اولیه انتخاب شد.
+- مدل `gpt-6-luna` به‌عنوان گزینه شروع کم‌هزینه برای مکالمه روزمره همراه دیجیتال انتخاب شد؛ پس از آزمایش کیفیت و هزینه روی گوشی می‌توان مدل را تغییر داد.
+- نام متغیرها و مقادیر غیرمحرمانه در Render تنظیم شدند: `AI_BASE_URL=https://api.openai.com/v1/chat/completions` و `AI_MODEL=gpt-6-luna`.
+- پارامتر دمای ثابت از درخواست سرویس حذف شد تا تنظیمات پیش‌فرض خود مدل استفاده شوند.
+- سرویس `sis-ai-backend` در Render ساخته شد و نخستین استقرار آن به وضعیت `live` رسید.
+
+**موارد باقی‌مانده**
+- کاربر باید یک کلید OpenAI API بسازد و آن را با نام `AI_API_KEY` در Render ذخیره کند؛ این کلید نباید در چت ارسال یا در Godot قرار داده شود.
+- مقدار محرمانه `SIS_API_TOKEN` نیز باید در Render تنظیم و در فیلد Export کنترل‌کننده Godot برای نمونه خصوصی وارد شود. این توکن فقط برای نمونه آزمایشی است، چون هر مقداری که داخل APK قرار بگیرد قابل استخراج است.
+- بررسی مستقل موفقیت درخواست HTTP به مسیر `/health` و ارسال درخواست واقعی هوش مصنوعی پس از آخرین تغییر کد هنوز انجام نشده است.
