@@ -9,7 +9,7 @@ Language: GDScript.
 ### 2. Local conversation mind (implemented prototype)
 - A small rule-based conversation engine runs inside the app with no network or paid API.
 - It recognizes a starter set of English and Persian text patterns and always returns English replies, preserving the English-only speech policy.
-- It can answer basic identity, greeting, thanks, joke, help, offline, and memory questions.
+- It can answer basic identity, greeting, thanks, joke, help, offline, disagreement, project/build, and memory questions.
 - It can inspect the user's deliberately saved local notes and preferences. It does not automatically save chat messages.
 - This is not an on-device large language model and does not provide open-ended reasoning. Its responses are intentionally limited and predictable.
 
@@ -40,6 +40,13 @@ The overlay must be validated against target Android versions and device perform
 6. Execute an animation or request confirmation for consequential actions.
 7. Record only appropriate, consented outcomes.
 
+## Temporary mood and interaction state
+- Implemented simulated moods: CALM, CURIOUS, PLAYFUL, WARM, and THOUGHTFUL.
+- Only an explicit user-submitted chat message can change the current mood.
+- Mood returns to CALM after a configurable timeout and never changes the stable personality resource.
+- Mood slightly adjusts the weights of safe character presentation intents and can shape offline reply wording.
+- This is a lightweight behavioral simulation, not consciousness or a claim of real feelings.
+
 ## Action classes
 - **A — local presentation:** walk, turn, look, sit, stretch, idle animation. May run autonomously.
 - **B — non-sensitive interaction:** brief greeting or playful prompt. Governed by user settings, cooldowns, and quiet hours.
@@ -49,4 +56,4 @@ The overlay must be validated against target Android versions and device perform
 Target a stable modest frame rate on mid-range Android hardware; keep idle loops lightweight; pause/reduce rendering when hidden or screen-off; profile memory, GPU, thermal behavior, and battery consumption.
 
 ## Current implementation boundary
-The Godot prototype includes a procedural character, local autonomy, user-controlled local memory, English-only TTS, typed chat, a rule-based offline conversation fallback, and an optional online AI transport seam. The production character art, Android overlay/host, APK pipeline, semantic memory retrieval, and on-device language model are not complete.
+The Godot prototype includes a procedural character, local mood-aware autonomy, user-controlled local memory, English-only TTS, typed chat, a rule-based offline conversation fallback, and an optional online AI transport seam. The production character art, Android overlay/host, APK pipeline, semantic memory retrieval, and on-device language model are not complete.
