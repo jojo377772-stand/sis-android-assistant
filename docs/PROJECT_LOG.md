@@ -655,3 +655,32 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **وضعیت تأیید / قدم بعدی**
 - تغییرات در GitHub ثبت شده‌اند، اما هنوز در Godot اندروید وارد یا آزمایش نشده‌اند. آخرین نسخه مخزن را دوباره وارد کن و دکمه صدا و ورودی مکالمه را آزمایش کن.
+
+
+---
+
+## 2026-12-11 — Correct camera angle to show SIS front | ۱۱ دسامبر ۲۰۲۶ — اصلاح زاویه دوربین برای نمایش جلوی SIS
+
+### English
+**Issue**
+- User reported that SIS faces away from the camera when the project runs.
+- Character face geometry is built on its local negative Z side, while the original camera was positioned on positive Z, so the camera viewed the robot's back.
+
+**Fix committed**
+- Moved the main camera to negative Z and rotated it 180 degrees around Y, preserving the intended framing distance and approximate height while looking toward the character's front.
+- Only the camera transform in `Scenes/main.tscn` was changed; character movement and orientation logic were left unchanged.
+
+**Verification status / next step**
+- The scene change is committed but not yet tested in the user's Godot editor. Import the newest repository snapshot and confirm the robot's face is visible.
+
+### فارسی
+**مشکل**
+- کاربر گزارش داد هنگام اجرای پروژه، SIS پشت به دوربین می‌ایستد.
+- اجزای صورت ربات در سمت منفی محور Z محلی ساخته شده‌اند، اما دوربین اولیه در سمت مثبت Z قرار داشت؛ بنابراین پشت ربات دیده می‌شد.
+
+**اصلاح ثبت‌شده**
+- دوربین اصلی به سمت منفی Z منتقل و حول محور Y به‌اندازه ۱۸۰ درجه چرخانده شد. فاصله و ارتفاع تقریبی قاب حفظ شده و دوربین اکنون رو به جلوی شخصیت است.
+- فقط تبدیل دوربین در فایل `Scenes/main.tscn` تغییر کرد؛ منطق حرکت و جهت‌گیری شخصیت دست‌نخورده ماند.
+
+**وضعیت تأیید / قدم بعدی**
+- تغییر صحنه ثبت شده اما هنوز در Godot کاربر آزمایش نشده است. جدیدترین نسخه مخزن را وارد کن و تأیید کن صورت ربات دیده می‌شود.
