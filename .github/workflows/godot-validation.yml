@@ -1,0 +1,53 @@
+name: SIS Godot validation
+
+on:
+  push:
+    paths:
+      - "Godot_Project/**"
+      - ".github/workflows/godot-validation.yml"
+  pull_request:
+    paths:
+      - "Godot_Project/**"
+      - ".github/workflows/godot-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sis-godot-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Import and parse Godot project
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3
+        run: |
+          set -euo pipefail
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q Godot_v4.3-stable_linux.x86_64.zip
+          sudo install -m 0755 Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+
+      - name: Import project resources
+        run: godot --headless --editor --path Godot_Project --import
+
+      - name: Check scripts and project
+        run: |
+          set -o pipefail
+          godot --headless --editor --path Godot_Project --quit --check-only 2>&1 | tee godot-validation.log
+
+      - name: Upload validation log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-validation-log
+          path: godot-validation.log
+          if-no-files-found: ignore
+          retention-days: 3
