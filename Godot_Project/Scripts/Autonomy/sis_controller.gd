@@ -72,25 +72,21 @@ func _on_message_submitted(message: String) -> void:
 
 func _reply_offline() -> void:
 	chat_panel.set_waiting(false)
-	var offline_reply: String = local_mind.generate_reply(_pending_message, memory_store, brain.personality)\n\tchat_panel.add_message("SIS", offline_reply)
+	var offline_reply: String = local_mind.generate_reply(_pending_message, memory_store, brain.personality)
+	chat_panel.add_message("SIS", offline_reply)
 	_pending_message = ""
 	# All spoken replies pass through the existing English-only voice service.
 	if voice_output != null:
 		voice_output.speak_text(offline_reply, true)
 
-func chat_panel_reply_text() -> String:
-	# The offline reply is the last SIS transcript entry; keep speech independent of UI parsing.
-	if local_mind == null:
-		return ""
-	return local_mind.get_last_reply()
-
 func _on_ai_reply_received(reply: String) -> void:
 	chat_panel.set_waiting(false)
 	chat_panel.add_message("SIS", reply)
+	_pending_message = ""
 	if voice_output != null:
 		voice_output.speak_text(reply)
 
-func _on_ai_request_failed(reason: String) -> void:
+func _on_ai_request_failed(_reason: String) -> void:
 	chat_panel.set_status("Online AI unavailable. Switching to free offline mode.")
 	_reply_offline()
 
