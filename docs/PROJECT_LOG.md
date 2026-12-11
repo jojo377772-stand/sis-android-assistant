@@ -576,3 +576,28 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 **قدم بعدی**
 - صحنه در حال اجرا از نظر ظاهری بررسی شود و حضور شخصیت و کنترل‌های روی صفحه تأیید شود.
 - سپس قابلیت‌ها به‌ترتیب و جداگانه آزمایش شوند.
+
+
+---
+
+## 2026-12-11 — Character visible in first successful run | ۱۱ دسامبر ۲۰۲۶ — مشاهده شخصیت در نخستین اجرای موفق
+
+### English
+**User-reported result**
+- After the parser fix and re-import, the user launched the project and confirmed that the 3D SIS robot character was visible in the running scene.
+
+**Verification limits**
+- This confirms that the character appeared during a successful launch. It does not yet verify animation quality, movement, touch controls, voice, AI backend connectivity, or sustained performance.
+
+**Next**
+- Capture a screenshot of the running scene and inspect the character framing and visible UI before proceeding to interaction tests.
+
+### فارسی
+**نتیجه گزارش‌شده توسط کاربر**
+- پس از اصلاح خطای Parser و واردکردن نسخه جدید، کاربر پروژه را اجرا کرد و تأیید کرد که ربات سه‌بعدی SIS در صحنه در حال اجرا دیده می‌شود.
+
+**محدودیت تأیید**
+- این نتیجه فقط دیده‌شدن شخصیت هنگام اجرای موفق را تأیید می‌کند؛ کیفیت انیمیشن، حرکت، کنترل‌های لمسی، صدا، اتصال بک‌اند هوش مصنوعی و عملکرد در اجرای طولانی هنوز آزمایش نشده‌اند.
+
+**قدم بعدی**
+- از صحنه در حال اجرا اسکرین‌شات گرفته شود و قاب‌بندی شخصیت و رابط قابل مشاهده پیش از آزمایش تعامل‌ها بررسی شود.
