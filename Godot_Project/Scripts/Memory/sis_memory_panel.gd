@@ -129,8 +129,8 @@ func _save_event() -> void:
 	if memory_store == null:
 		_set_status("حافظه آماده نیست.")
 		return
-	var category_names := ["general", "preference", "project", "reminder"]
-	var category := category_names[_category.selected]
+	var category_names: Array[String] = ["general", "preference", "project", "reminder"]
+	var category: String = category_names[_category.selected]
 	if memory_store.remember_event(_event_input.text, category):
 		_event_input.clear()
 		_set_status("خاطره ذخیره شد.")
