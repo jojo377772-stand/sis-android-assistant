@@ -684,3 +684,24 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **وضعیت تأیید / قدم بعدی**
 - تغییر صحنه ثبت شده اما هنوز در Godot کاربر آزمایش نشده است. جدیدترین نسخه مخزن را وارد کن و تأیید کن صورت ربات دیده می‌شود.
+
+
+---
+
+## 2026-12-11 — English voice test successful | ۱۱ دسامبر ۲۰۲۶ — موفقیت آزمایش صدای انگلیسی
+
+### English
+**User-reported result**
+- After the UI touch-input fix was imported, the user confirmed that voice playback works.
+- This confirms the English voice test is audible on the user's device. It does not yet verify AI-generated replies being spoken, interruption behavior, or voice behavior across app restarts.
+
+**Next**
+- Verify the updated camera angle shows SIS's face, then continue with chat/backend setup.
+
+### فارسی
+**نتیجه گزارش‌شده توسط کاربر**
+- پس از واردکردن اصلاح دریافت لمس رابط کاربری، کاربر تأیید کرد که پخش صدا کار می‌کند.
+- این نتیجه شنیده‌شدن صدای آزمایشی انگلیسی روی دستگاه کاربر را تأیید می‌کند؛ اما هنوز خواندن پاسخ‌های تولیدشده توسط هوش مصنوعی، رفتار توقف/جایگزینی گفتار یا عملکرد صدا پس از راه‌اندازی مجدد برنامه آزمایش نشده است.
+
+**قدم بعدی**
+- ابتدا بررسی شود زاویه دوربین اصلاح‌شده صورت SIS را نشان می‌دهد؛ سپس راه‌اندازی بک‌اند و مکالمه ادامه پیدا کند.
