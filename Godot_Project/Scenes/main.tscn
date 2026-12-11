@@ -46,8 +46,8 @@ position = Vector3(0, -0.18, 0)
 shape = SubResource("BoxShape3D_floor")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 2.55, 6.8)
-rotation_degrees = Vector3(-10, 0, 0)
+position = Vector3(0, 2.55, -6.8)
+rotation_degrees = Vector3(-10, 180, 0)
 current = true
 fov = 42.0
 
