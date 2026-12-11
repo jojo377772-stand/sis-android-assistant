@@ -859,3 +859,26 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **قدم بعدی**
 - در حالت آفلاین یک سلام، پرسش «تو کی هستی؟»، درخواست جوک و پرسش درباره حافظه آزمایش شوند. سپس بر اساس نتیجه واقعی آزمایش، مغز محلی را بدون افزودن سرویس پولی گسترش می‌دهیم.
+
+
+---
+
+## 2026-12-11 — GitHub Actions Godot validation | ۱۱ دسامبر ۲۰۲۶ — اعتبارسنجی Godot با GitHub Actions
+
+### English
+- Added `.github/workflows/godot-validation.yml`.
+- Runs on pushes and pull requests that change `Godot_Project/**`, and can also be started manually.
+- Uses a temporary Ubuntu runner, downloads Godot 4.3, imports project resources, and runs the editor's headless `--check-only` validation.
+- No APK export is performed. Failure logs are uploaded for three days.
+- Workflow permissions are read-only for repository contents; concurrency cancels superseded runs.
+- GitHub Actions usage is subject to the account's included minutes and storage quota. No billing settings were changed and no paid usage was enabled by this commit.
+- Verification: workflow file committed; execution result has not yet been inspected. A green run is required before treating automated validation as operational.
+
+### فارسی
+- فایل `.github/workflows/godot-validation.yml` اضافه شد.
+- با تغییر فایل‌های `Godot_Project/**` در Push و Pull Request اجرا می‌شود و اجرای دستی هم دارد.
+- روی Runner موقت Ubuntu، نسخه Godot 4.3 را دریافت می‌کند، منابع پروژه را Import می‌کند و اعتبارسنجی Headless با گزینه `--check-only` را اجرا می‌کند.
+- خروجی APK ساخته نمی‌شود. گزارش خطا در صورت شکست به مدت سه روز نگهداری می‌شود.
+- دسترسی Workflow به محتوای مخزن فقط خواندنی است و اجرای قدیمی‌تر در صورت شروع اجرای جدید لغو می‌شود.
+- مصرف Actions تابع سهمیه دقیقه و فضای ذخیره‌سازی حساب GitHub است. با این Commit هیچ تنظیم پرداختی تغییر نکرده و مصرف پولی فعال نشده است.
+- وضعیت: فایل Workflow ثبت شده، اما نتیجه اجرای واقعی هنوز بررسی نشده است. قبل از اتکا به اعتبارسنجی خودکار باید یک اجرای موفق سبز ببینیم.
