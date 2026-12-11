@@ -818,3 +818,44 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 - کاربر باید یک کلید OpenAI API بسازد و آن را با نام `AI_API_KEY` در Render ذخیره کند؛ این کلید نباید در چت ارسال یا در Godot قرار داده شود.
 - مقدار محرمانه `SIS_API_TOKEN` نیز باید در Render تنظیم و در فیلد Export کنترل‌کننده Godot برای نمونه خصوصی وارد شود. این توکن فقط برای نمونه آزمایشی است، چون هر مقداری که داخل APK قرار بگیرد قابل استخراج است.
 - بررسی مستقل موفقیت درخواست HTTP به مسیر `/health` و ارسال درخواست واقعی هوش مصنوعی پس از آخرین تغییر کد هنوز انجام نشده است.
+
+
+---
+
+## 2026-12-11 — First free offline conversation mind | ۱۱ دسامبر ۲۰۲۶ — نخستین مغز مکالمه آفلاین و رایگان
+
+### English
+**Implemented**
+- Added `Godot_Project/Scripts/AI/sis_local_mind.gd`, a lightweight rule-based conversation engine that runs locally without internet, API credentials, or usage charges.
+- Added starter recognition for greetings, SIS identity, memory questions, thanks, jokes, wellbeing, offline capability, preferences, and help requests. It accepts selected Persian/English text patterns but returns English replies only.
+- Connected the controller to use local mode whenever the online backend URL/token is not configured, and to fall back to local mode when an online request fails.
+- Local replies are sent through the existing English-only TTS service.
+- The local mind can inspect deliberately saved notes/preferences. It does not save chat messages automatically.
+- Updated the chat introduction and architecture documentation to explain the offline mode and its limits.
+
+**Important limitation**
+- This is a small deterministic/rule-based conversation engine, not an on-device LLM. It has limited pattern recognition and cannot provide broad, open-ended reasoning. It is a free foundation that can be expanded gradually.
+
+**Verification**
+- GitHub source updates are committed. No Godot parser/runtime, Android import, or device test was available in this work session. The user must import the latest project snapshot and test it on the phone.
+
+**Next**
+- Test a greeting, “Who are you?”, a joke, and a memory question in offline mode. Then expand the local mind based on real test results without adding paid services.
+
+### فارسی
+**پیاده‌سازی‌شده**
+- فایل `Godot_Project/Scripts/AI/sis_local_mind.gd` اضافه شد؛ یک موتور مکالمه قانون‌محور و سبک که بدون اینترنت، کلید API یا هزینه مصرف اجرا می‌شود.
+- تشخیص اولیه برای سلام، هویت SIS، پرسش درباره حافظه، تشکر، شوخی، احوال‌پرسی، قابلیت آفلاین، ترجیحات و درخواست کمک اضافه شد. موتور بعضی عبارت‌های فارسی و انگلیسی را تشخیص می‌دهد، اما پاسخ‌هایش فقط انگلیسی هستند.
+- کنترل‌کننده طوری تغییر کرد که اگر نشانی یا توکن بک‌اند آنلاین تنظیم نشده باشد، مستقیماً از حالت محلی استفاده کند؛ اگر درخواست آنلاین هم شکست بخورد، به حالت محلی برگردد.
+- پاسخ‌های محلی از سرویس تبدیل متن به گفتار انگلیسی فعلی پخش می‌شوند.
+- مغز محلی می‌تواند یادداشت‌ها و ترجیحات ذخیره‌شده با اقدام آگاهانه کاربر را بررسی کند؛ پیام‌های چت را خودکار ذخیره نمی‌کند.
+- متن معرفی پنل مکالمه و مستندات معماری برای توضیح حالت آفلاین و محدودیت‌های آن به‌روزرسانی شدند.
+
+**محدودیت مهم**
+- این نسخه یک موتور مکالمه کوچک و قانون‌محور است، نه یک مدل زبانی بزرگ روی گوشی. تشخیص الگوهای آن محدود است و استدلال آزاد و گسترده انجام نمی‌دهد. این یک پایه رایگان است که می‌توانیم مرحله‌به‌مرحله گسترشش دهیم.
+
+**وضعیت آزمایش**
+- تغییرات منبع در GitHub ثبت شده‌اند. در این مرحله امکان اجرای Parser/Runtime گودوت، واردکردن روی اندروید یا آزمایش روی گوشی وجود نداشت. لازم است کاربر آخرین نسخه پروژه را وارد و روی گوشی آزمایش کند.
+
+**قدم بعدی**
+- در حالت آفلاین یک سلام، پرسش «تو کی هستی؟»، درخواست جوک و پرسش درباره حافظه آزمایش شوند. سپس بر اساس نتیجه واقعی آزمایش، مغز محلی را بدون افزودن سرویس پولی گسترش می‌دهیم.
