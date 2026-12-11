@@ -29,8 +29,9 @@
 - [ ] Test overlay interaction with other apps.
 
 ## Phase 5 — Online intelligence
-- [ ] Design a secure backend API.
-- [ ] Connect conversational AI without embedding secrets in the APK.
+- [x] Design and add a secure HTTPS backend API scaffold with server-side provider credentials.
+- [x] Connect the Godot client contract to the backend using a separate bearer token.
+- [ ] Deploy and configure the backend with provider credentials, then verify a real device conversation.
 - [ ] Add retrieval and source/confidence tracking.
 - [ ] Add permission-gated tools and confirmation flows.
 - [ ] Add privacy, retention, and account controls.
