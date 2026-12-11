@@ -882,3 +882,42 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 - دسترسی Workflow به محتوای مخزن فقط خواندنی است و اجرای قدیمی‌تر در صورت شروع اجرای جدید لغو می‌شود.
 - مصرف Actions تابع سهمیه دقیقه و فضای ذخیره‌سازی حساب GitHub است. با این Commit هیچ تنظیم پرداختی تغییر نکرده و مصرف پولی فعال نشده است.
 - وضعیت: فایل Workflow ثبت شده، اما نتیجه اجرای واقعی هنوز بررسی نشده است. قبل از اتکا به اعتبارسنجی خودکار باید یک اجرای موفق سبز ببینیم.
+
+
+---
+
+## 2026-12-11 — Mood-aware local personality and autonomy | ۱۱ دسامبر ۲۰۲۶ — شخصیت محلی با حالت خلقی و خودمختاری وابسته به تعامل
+
+### English
+**Implemented**
+- Added temporary interaction-driven moods: CALM, CURIOUS, PLAYFUL, WARM, and THOUGHTFUL.
+- Mood expires back to CALM after a short configurable interval; it does not overwrite the stable personality resource.
+- Autonomous local animation intent weights now respond to the current mood, while remaining limited to safe in-app presentation (idle, look around, playful gesture, wander).
+- The controller informs the brain only when the user submits a message. The offline mind receives the current mood and can vary its response accordingly.
+- Expanded offline responses for respectful disagreement and project/build discussions. Existing English-only replies and TTS path remain unchanged.
+- No conversation is automatically saved, uploaded, or used to modify stable personality traits.
+
+**Files changed**
+- Updated: `Godot_Project/Scripts/Autonomy/autonomous_brain.gd`, `Godot_Project/Scripts/Autonomy/sis_controller.gd`, `Godot_Project/Scripts/AI/sis_local_mind.gd`, and `docs/ARCHITECTURE.md`.
+
+**Verification and limitations**
+- Changes are committed to GitHub. They have not yet been run in Godot or tested on the Android device in this work session.
+- The offline mind remains rule-based and limited; mood is a lightweight simulated state, not consciousness or a claim of real feelings.
+- Autonomy remains presentation-only. SIS does not send messages, access sensors, or perform external/device actions autonomously.
+
+### فارسی
+**پیاده‌سازی‌شده**
+- حالت‌های خلقی موقت و وابسته به تعامل اضافه شدند: آرام، کنجکاو، شوخ، صمیمی و متفکر.
+- هر حالت پس از یک بازه قابل تنظیم به حالت آرام برمی‌گردد و ویژگی‌های پایدار منبع شخصیت را تغییر نمی‌دهد.
+- وزن انتخاب انیمیشن‌های مستقل محلی بر اساس حالت خلقی تغییر می‌کند؛ رفتارها همچنان فقط به نمایش امن داخل برنامه محدود هستند: بی‌حرکت، نگاه‌کردن، حرکت شوخ‌طبعانه و قدم‌زدن.
+- کنترل‌کننده فقط هنگام ارسال پیام توسط کاربر، مغز را از تعامل آگاه می‌کند. مغز آفلاین نیز حالت خلقی فعلی را برای تنوع پاسخ دریافت می‌کند.
+- پاسخ‌های آفلاین برای مخالفت محترمانه و گفت‌وگو درباره ساخت و توسعه پروژه گسترش یافتند. پاسخ‌ها و سرویس صوتی همچنان فقط انگلیسی هستند.
+- هیچ گفت‌وگویی خودکار ذخیره یا بارگذاری نمی‌شود و ویژگی‌های پایدار شخصیت نیز با پیام‌ها تغییر نمی‌کنند.
+
+**فایل‌های تغییرکرده**
+- به‌روزرسانی: `Godot_Project/Scripts/Autonomy/autonomous_brain.gd`، `Godot_Project/Scripts/Autonomy/sis_controller.gd`، `Godot_Project/Scripts/AI/sis_local_mind.gd` و `docs/ARCHITECTURE.md`.
+
+**وضعیت آزمایش و محدودیت‌ها**
+- تغییرات در GitHub ثبت شده‌اند، اما در این نشست هنوز در Godot اجرا یا روی گوشی آزمایش نشده‌اند.
+- مغز آفلاین همچنان قانون‌محور و محدود است؛ حالت خلقی یک وضعیت شبیه‌سازی‌شده سبک است و به معنی آگاهی یا احساس واقعی نیست.
+- خودمختاری همچنان فقط به نمایش رفتارهای داخل برنامه محدود است. SIS به‌صورت مستقل پیام ارسال نمی‌کند، به حسگرها دسترسی نمی‌گیرد و اقدام خارجی یا سیستمی انجام نمی‌دهد.
