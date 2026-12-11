@@ -2,6 +2,7 @@ extends Node
 ## Connects local autonomy, memory, voice, typed conversation, and online AI transport.
 
 @export var ai_backend_url: String = ""
+@export var ai_backend_token: String = ""
 
 const MemoryStore = preload("res://Scripts/Memory/sis_memory_store.gd")
 const MemoryPanel = preload("res://Scripts/Memory/sis_memory_panel.gd")
@@ -40,6 +41,7 @@ func _ready() -> void:
 	ai_client = AIClient.new()
 	ai_client.name = "AIClient"
 	ai_client.backend_url = ai_backend_url.strip_edges()
+	ai_client.backend_token = ai_backend_token.strip_edges()
 	add_child(ai_client)
 	ai_client.reply_received.connect(_on_ai_reply_received)
 	ai_client.request_failed.connect(_on_ai_request_failed)
