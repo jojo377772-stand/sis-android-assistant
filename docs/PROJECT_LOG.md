@@ -626,3 +626,32 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **قدم بعدی**
 - نمونه صدای انگلیسی با دکمه آزمایش پنل صدا امتحان شود. شنیده‌شدن گفتار انگلیسی گزارش شود؛ صرف دیده‌شدن پنل به‌معنای موفقیت پخش صدا نیست.
+
+
+---
+
+## 2026-12-11 — Fix UI touch interception between SIS panels | ۱۱ دسامبر ۲۰۲۶ — رفع تداخل دریافت لمس بین پنل‌های SIS
+
+### English
+**Root cause identified**
+- The full-screen root Control nodes in the voice, conversation, and memory CanvasLayer panels used the default mouse filter. A transparent full-screen Control can still intercept pointer/touch input before it reaches controls visually underneath it.
+- The conversation panel is created after the voice panel, and the memory panel uses a higher CanvasLayer. This layering could make the visible voice test button appear unresponsive.
+
+**Fix committed**
+- Set the full-screen root Control in all three panels to `Control.MOUSE_FILTER_IGNORE`. Child buttons, text fields, and other controls remain interactive, while the transparent root no longer blocks input.
+- Files changed: `sis_voice_panel.gd`, `sis_chat_panel.gd`, and `sis_memory_panel.gd`.
+
+**Verification status / next step**
+- The changes are committed to GitHub but have not yet been imported or tested in the Android Godot editor. Re-import the latest repository snapshot and test the voice button and chat input.
+
+### فارسی
+**علت اصلی شناسایی‌شده**
+- گره‌های ریشه Control تمام‌صفحه در پنل‌های صدا، مکالمه و حافظه از فیلتر پیش‌فرض ماوس استفاده می‌کردند. یک Control تمام‌صفحه و شفاف هم می‌تواند لمس یا ورودی اشاره‌گر را پیش از رسیدن به کنترل‌های زیرین دریافت و متوقف کند.
+- پنل مکالمه بعد از پنل صدا ساخته می‌شود و پنل حافظه در CanvasLayer بالاتری قرار دارد. این ترتیب لایه‌ها می‌توانست باعث شود دکمه آزمایش صدا دیده شود اما واکنشی نداشته باشد.
+
+**اصلاح ثبت‌شده**
+- فیلتر ماوس ریشه تمام‌صفحه هر سه پنل روی `Control.MOUSE_FILTER_IGNORE` قرار گرفت. دکمه‌ها، فیلدهای متنی و کنترل‌های فرزند همچنان تعاملی می‌مانند و ریشه شفاف دیگر ورودی را مسدود نمی‌کند.
+- فایل‌های تغییرکرده: `sis_voice_panel.gd`، `sis_chat_panel.gd` و `sis_memory_panel.gd`.
+
+**وضعیت تأیید / قدم بعدی**
+- تغییرات در GitHub ثبت شده‌اند، اما هنوز در Godot اندروید وارد یا آزمایش نشده‌اند. آخرین نسخه مخزن را دوباره وارد کن و دکمه صدا و ورودی مکالمه را آزمایش کن.
