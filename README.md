@@ -21,6 +21,8 @@ SIS is not intended to be a permanently obedient command interface. It should ex
 ## Repository status
 The initial foundation establishes product principles, architecture notes, and a small Godot autonomy scaffold. It is **not yet a complete Android APK**. Next: verify the Godot project on-device, then build the 3D character and real locomotion before Android overlay integration.
 
+The initial online-AI backend scaffold is in `backend/`. It exposes `GET /health` and authenticated `POST /v1/chat`; provider credentials remain server-side. See `backend/README.md` for configuration and prototype security limits.
+
 See [Product vision](docs/PRODUCT_VISION.md), [Architecture](docs/ARCHITECTURE.md), and [Roadmap](docs/ROADMAP.md).
 
 
