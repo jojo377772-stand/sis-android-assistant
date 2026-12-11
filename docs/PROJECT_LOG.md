@@ -736,3 +736,54 @@ Keep each entry in both English and Persian. Never mark a feature as complete un
 
 **محدودیت تأیید**
 - درست‌شدن قاب‌بندی دوربین طبق گزارش کاربر تأیید شده است. علت سایه سیاه هنوز تشخیص داده نشده و هیچ اصلاحی در نور یا متریال انجام نشده است.
+
+
+---
+
+## 2026-12-11 — SIS online AI backend scaffold | ۱۱ دسامبر ۲۰۲۶ — ساخت اسکلت بک‌اند هوش مصنوعی آنلاین SIS
+
+### English
+**Implementation committed**
+- Added a FastAPI backend under `backend/` with `GET /health` and authenticated `POST /v1/chat`.
+- The backend accepts the existing Godot client payload shape and returns the existing `{"reply":"..."}` response shape.
+- Added configurable OpenAI-compatible HTTPS provider endpoint, model, and API key settings. Provider credentials are read only from server environment variables.
+- Added bearer-token authentication, input length validation, basic per-process IP rate limiting, upstream timeout/error handling, and a no-message-persistence design.
+- Updated the Godot AI client and controller with a separate backend bearer-token export field.
+- Set the backend system prompt to request English-only replies to match the current English-only spoken voice policy.
+- Added backend setup and security notes in `backend/README.md` and `backend/.env.example`.
+
+**Files changed**
+- Added: `backend/main.py`, `backend/requirements.txt`, `backend/.env.example`, `backend/README.md`.
+- Updated: `Godot_Project/Scripts/AI/sis_ai_client.gd`, `Godot_Project/Scripts/Autonomy/sis_controller.gd`, `README.md`, `docs/ROADMAP.md`.
+
+**Verification and limitations**
+- Source changes were committed to GitHub. No Python deployment, provider request, Godot parse, or Android device test has been performed yet.
+- Deployment still requires a compatible provider's HTTPS endpoint, model identifier, API key, and a separate SIS bearer token.
+- The bearer token stored in a prototype APK can be extracted; this is not a production authentication design. Public release needs per-install authentication and stronger abuse controls.
+- The in-memory rate limiter is prototype-only and resets on restart.
+
+**Next**
+- Deploy the backend service, configure its secrets in the hosting dashboard, check `/health`, then configure the Godot controller URL/token and test a real English reply on the phone.
+
+### فارسی
+**پیاده‌سازی ثبت‌شده**
+- بک‌اند FastAPI در پوشه `backend/` با مسیر `GET /health` و مسیر احراز هویت‌شده `POST /v1/chat` اضافه شد.
+- بک‌اند همان قالب پیام ارسالی کلاینت Godot را می‌پذیرد و همان قالب پاسخ `{"reply":"..."}` را برمی‌گرداند.
+- نشانی HTTPS سازگار با APIهای سبک OpenAI، شناسه مدل و کلید API به‌صورت تنظیمات قابل‌تغییر تعریف شدند. اطلاعات محرمانه سرویس هوش مصنوعی فقط از متغیرهای محیطی سرور خوانده می‌شوند.
+- احراز هویت Bearer، محدودیت طول پیام، محدودسازی ساده تعداد درخواست بر اساس IP، مدیریت خطا و زمان‌پایان سرویس بالادستی و عدم ذخیره‌سازی پیام‌ها اضافه شدند.
+- کلاینت هوش مصنوعی Godot و کنترل‌کننده برای دریافت توکن جداگانه دسترسی به بک‌اند به‌روزرسانی شدند.
+- دستورالعمل شخصیت سرور طوری تنظیم شد که پاسخ‌ها فقط انگلیسی باشند تا با سیاست صدای انگلیسی SIS هماهنگ بمانند.
+- راهنمای راه‌اندازی و نکات امنیتی در `backend/README.md` و `backend/.env.example` اضافه شدند.
+
+**فایل‌های تغییرکرده**
+- فایل‌های جدید: `backend/main.py`، `backend/requirements.txt`، `backend/.env.example` و `backend/README.md`.
+- فایل‌های به‌روزشده: `Godot_Project/Scripts/AI/sis_ai_client.gd`، `Godot_Project/Scripts/Autonomy/sis_controller.gd`، `README.md` و `docs/ROADMAP.md`.
+
+**وضعیت آزمایش و محدودیت‌ها**
+- تغییرات منبع در GitHub ثبت شده‌اند. هنوز استقرار پایتون، ارسال درخواست واقعی به سرویس هوش مصنوعی، Parse در Godot یا آزمایش روی گوشی انجام نشده است.
+- استقرار به نشانی HTTPS سرویس سازگار، شناسه مدل، کلید API و یک توکن جداگانه SIS نیاز دارد.
+- توکنی که داخل APK آزمایشی قرار بگیرد قابل استخراج است؛ این روش برای نسخه عمومی و تولیدی کافی نیست. انتشار عمومی به احراز هویت اختصاصی هر نصب و کنترل سوءاستفاده قوی‌تر نیاز دارد.
+- محدودکننده درخواست فعلی فقط نمونه اولیه است و با راه‌اندازی مجدد سرور پاک می‌شود.
+
+**قدم بعدی**
+- بک‌اند مستقر شود، مقادیر محرمانه در تنظیمات میزبانی وارد شوند، مسیر `/health` بررسی شود و سپس نشانی و توکن در کنترل‌کننده Godot تنظیم و یک پاسخ واقعی انگلیسی روی گوشی آزمایش شود.
