@@ -42,7 +42,7 @@ func _build_ui() -> void:
 	_transcript.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_transcript.scroll_active = true
 	_transcript.custom_minimum_size = Vector2(0, 320)
-	_transcript.text = "SIS is ready for a message. Online AI requires a configured HTTPS backend.\n\n"
+	_transcript.text = "SIS offline mode is ready. Replies use simple local conversation rules; no paid API or internet is needed.\n\n"
 	layout.add_child(_transcript)
 	var controls := HBoxContainer.new()
 	layout.add_child(controls)
